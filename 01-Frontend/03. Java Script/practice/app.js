@@ -9,4 +9,4 @@ let greet = function() {
 }
 
 multipleGreet(greet, 3);
-// multipleGreet(function() {console.log("namaste")}, 1000);
+multipleGreet(function() {console.log("namaste")}, 1000);
