@@ -8,5 +8,5 @@ let greet = function() {
     console.log("hello");
 }
 
-multipleGreet(greet, 3);
+// multipleGreet(greet, 3);
 multipleGreet(function() {console.log("namaste")}, 1000);
