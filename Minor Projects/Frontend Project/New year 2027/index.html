@@ -69,89 +69,7 @@
 
     .floater-large {
       scale: 1.2;
-      filter: drop-shadow(0 1px 3px rgba(202, 97, 128, 0.18));
-    }
-
-    .companion {
-      position: fixed;
-      z-index: 20;
-      right: max(14px, calc((100vw - 600px) / 2));
-      bottom: 12vh;
-      width: 52px;
-      height: 48px;
-      pointer-events: none;
-      transform: translateY(var(--companion-drift, 0px)) rotate(var(--companion-tilt, 0deg));
-      transition: transform 0.25s ease-out;
-    }
-
-    .companion-cat {
-      position: absolute;
-      right: 2px;
-      bottom: 0;
-      display: grid;
-      grid-template-columns: repeat(2, 4px);
-      align-content: center;
-      justify-content: center;
-      gap: 4px 8px;
-      width: 42px;
-      height: 36px;
-      border: 2px solid var(--red);
-      border-radius: 48% 48% 45% 45%;
-      background: var(--rose);
-      animation: catBob 2.8s ease-in-out infinite;
-    }
-
-    .companion-cat::before,
-    .companion-cat::after {
-      content: "";
-      position: absolute;
-      top: -9px;
-      width: 12px;
-      height: 14px;
-      background: var(--red);
-      clip-path: polygon(50% 0, 0 100%, 100% 100%);
-    }
-
-    .companion-cat::before { left: 3px; }
-    .companion-cat::after { right: 3px; }
-
-    .cat-eye {
-      width: 4px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--red);
-    }
-
-    .cat-mouth {
-      grid-column: 1 / -1;
-      margin-top: -3px;
-      color: var(--red);
-      font: 700 11px/8px 'Outfit', sans-serif;
-    }
-
-    .companion-tail {
-      position: absolute;
-      left: 0;
-      bottom: 10px;
-      width: 17px;
-      height: 14px;
-      border: 2px solid var(--red);
-      border-right-color: transparent;
-      border-bottom-color: transparent;
-      border-radius: 50%;
-      transform: rotate(-24deg);
-      transform-origin: right center;
-      animation: tailWiggle 1.8s ease-in-out infinite;
-    }
-
-    @keyframes catBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
-    }
-
-    @keyframes tailWiggle {
-      0%, 100% { transform: rotate(-24deg); }
-      50% { transform: rotate(12deg); }
+      filter: opacity(0.8) drop-shadow(0 1px 2px rgba(202, 97, 128, 0.12));
     }
 
     @keyframes floatUp {
@@ -163,10 +81,11 @@
 
     /* Single Entry Gate */
     #entryGate {
-      --gate-sky: #9ED3DC;
-      --gate-yellow: #FEFD99;
-      --gate-pink: #FCB7C7;
-      --gate-berry: #CA6180;
+      --gate-card: #EFECD7;
+      --gate-blush: #E3AFC9;
+      --gate-red: #E11A45;
+      --gate-yellow: #EDC92C;
+      --gate-ink: #2A241B;
       position: fixed;
       inset: 0;
       z-index: 2000;
@@ -178,40 +97,95 @@
       align-items: center;
       text-align: center;
       padding: 24px;
-      background: linear-gradient(135deg, var(--gate-sky), var(--gate-yellow) 38%, var(--gate-pink) 72%, var(--gate-berry));
+      background: var(--gate-blush);
       transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
-    }
-
-    #entryGate::before,
-    #entryGate::after {
-      content: "";
-      position: absolute;
-      inset: -12%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    #entryGate::before {
-      background:
-        radial-gradient(ellipse at 18% 28%, rgba(158, 211, 220, 0.82), transparent 34%),
-        radial-gradient(ellipse at 80% 34%, rgba(254, 253, 153, 0.68), transparent 32%),
-        radial-gradient(ellipse at 72% 82%, rgba(252, 183, 199, 0.72), transparent 38%);
-      animation: gateCloudDrift 22s ease-in-out infinite alternate;
-    }
-
-    #entryGate::after {
-      inset: 0;
-      background:
-        radial-gradient(circle at 12% 22%, rgba(254, 253, 153, 0.72) 0 2px, transparent 3px),
-        radial-gradient(circle at 84% 18%, rgba(158, 211, 220, 0.72) 0 2px, transparent 3px),
-        radial-gradient(circle at 76% 76%, rgba(202, 97, 128, 0.28) 0 3px, transparent 4px),
-        radial-gradient(circle at 22% 82%, rgba(254, 253, 153, 0.58) 0 2px, transparent 3px);
-      animation: gateSparkleDrift 14s ease-in-out infinite alternate;
     }
 
     #entryGate > * {
       position: relative;
       z-index: 1;
+    }
+
+    #entryGate > .gate-fireworks,
+    #entryGate > .gate-doodles {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #entryGate > .gate-fireworks {
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    .gate-doodle {
+      position: absolute;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .gate-doodle-star {
+      top: max(22px, calc(50% - 235px));
+      left: max(12px, calc(50% - 225px));
+      color: var(--gate-yellow);
+      font-size: 26px;
+    }
+
+    .gate-doodle-confetti {
+      top: max(30px, calc(50% - 182px));
+      right: max(18px, calc(50% - 218px));
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--gate-red);
+      border-radius: 50%;
+    }
+
+    .gate-doodle-dot {
+      bottom: max(28px, calc(50% - 208px));
+      left: max(20px, calc(50% - 218px));
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gate-blush);
+      box-shadow: 13px -7px 0 -2px var(--gate-yellow);
+    }
+
+    .gate-doodle-stamp {
+      right: max(20px, calc(50% - 220px));
+      bottom: max(24px, calc(50% - 225px));
+      padding: 7px 6px;
+      border: 1px solid var(--gate-red);
+      border-radius: 50%;
+      color: var(--gate-red);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      transform: rotate(9deg);
+    }
+
+    .gate-burst {
+      position: absolute;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .gate-spark {
+      position: absolute;
+      width: 2px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--spark-color, var(--gate-red));
+      transform: rotate(var(--spark-angle)) translateY(0) scale(0.7);
+      animation: gateSparkBurst 1.2s ease-out forwards;
+    }
+
+    @keyframes gateSparkBurst {
+      to {
+        opacity: 0;
+        transform: rotate(var(--spark-angle)) translateY(var(--spark-travel)) scale(0.15);
+      }
     }
 
     #entryGate.hidden {
@@ -221,13 +195,13 @@
     }
 
     .gate-card {
-      background: linear-gradient(145deg, rgba(254, 253, 153, 0.94), rgba(252, 183, 199, 0.94));
-      border: 1px solid rgba(202, 97, 128, 0.34);
+      background: var(--gate-card);
+      border: 1px solid var(--gate-blush);
       border-radius: 32px;
       padding: 42px 28px;
       max-width: 360px;
       width: 100%;
-      box-shadow: 0 16px 38px rgba(202, 97, 128, 0.2), 0 0 42px rgba(254, 253, 153, 0.28);
+      box-shadow: 0 12px 30px rgba(42, 36, 27, 0.12);
       animation: gateArrive 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -235,8 +209,8 @@
       display: inline-block;
       padding: 6px 14px;
       border-radius: 50px;
-      background: rgba(158, 211, 220, 0.68);
-      color: #CA6180;
+      background: var(--gate-yellow);
+      color: var(--gate-ink);
       font-size: 0.72rem;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -249,12 +223,12 @@
       font-size: 2.3rem;
       line-height: 1.15;
       margin-bottom: 12px;
-      color: #CA6180;
+      color: var(--gate-red);
     }
 
     .gate-sub {
       font-size: 0.96rem;
-      color: rgba(202, 97, 128, 0.94);
+      color: var(--gate-ink);
       margin-bottom: 28px;
       line-height: 1.5;
     }
@@ -264,15 +238,15 @@
       border: none;
       padding: 15px 24px;
       border-radius: 50px;
-      background: #CA6180;
-      color: #FEFD99;
+      background: var(--gate-red);
+      color: var(--gate-card);
       font-family: 'Outfit', sans-serif;
       font-size: 0.98rem;
       font-weight: 600;
       letter-spacing: 0.3px;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(202, 97, 128, 0.24);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 14px rgba(225, 26, 69, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
     .open-btn:active {
@@ -280,22 +254,13 @@
     }
 
     .open-btn:hover {
-      box-shadow: 0 10px 22px rgba(202, 97, 128, 0.32);
+      filter: brightness(0.94);
+      box-shadow: 0 8px 16px rgba(225, 26, 69, 0.2);
     }
 
     @keyframes gateArrive {
       from { opacity: 0; transform: translateY(18px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes gateCloudDrift {
-      from { transform: translate3d(-2%, -1%, 0) scale(1); }
-      to { transform: translate3d(2%, 1%, 0) scale(1.05); }
-    }
-
-    @keyframes gateSparkleDrift {
-      from { transform: translate3d(0, -1%, 0); opacity: 0.5; }
-      to { transform: translate3d(0, 1%, 0); opacity: 0.8; }
     }
 
     /* Header (Hides naturally on scroll down) */
@@ -460,18 +425,127 @@
       perspective: 1100px;
     }
 
-    .story-flow::before {
-      content: "";
+    .story-path,
+    .story-doodles,
+    .story-bear-marker {
       position: absolute;
       z-index: 0;
-      top: 8px;
-      bottom: 8px;
-      left: 50%;
-      border-left: 1px dashed rgba(225, 26, 69, 0.26);
+      inset: 0;
       pointer-events: none;
+      will-change: transform;
     }
 
-    .story-flow > * {
+    .story-path {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .story-path-line {
+      fill: none;
+      stroke: rgba(225, 26, 69, 0.26);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .story-doodle {
+      position: absolute;
+      z-index: 0;
+      width: 34px;
+      height: 34px;
+      opacity: 0.72;
+      pointer-events: none;
+      will-change: transform;
+      animation: doodleFloat 4.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes doodleFloat {
+      to { transform: translateY(-4px) rotate(3deg); }
+    }
+
+    .story-doodle.paper-plane {
+      width: 38px;
+      height: 30px;
+    }
+
+    .story-doodle svg,
+    .story-bear-marker svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .story-doodle path,
+    .story-doodle circle,
+    .story-doodle ellipse,
+    .story-doodle line {
+      stroke: rgba(225, 26, 69, 0.26);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .story-doodle path,
+    .story-doodle line {
+      fill: none;
+    }
+
+    .story-doodle.paw-print {
+      fill: rgba(227, 175, 201, 0.28);
+    }
+
+    .story-bear-marker .bear-fill,
+    .story-bear-trail .bear-fill {
+      fill: var(--rose);
+    }
+
+    .story-bear-marker .bear-belly,
+    .story-bear-trail .bear-belly {
+      fill: var(--cream);
+    }
+
+    .story-bear-marker,
+    .story-bear-trail {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      left: 0;
+      right: auto;
+      bottom: auto;
+      pointer-events: none;
+      will-change: transform;
+      transform: translate3d(var(--marker-x, 0px), var(--marker-y, 0px), 0) translate(-50%, -50%) rotate(var(--marker-angle, 0deg));
+    }
+
+    .story-bear-marker {
+      width: 48px;
+      height: 54px;
+      opacity: 0.82;
+      transition: none;
+    }
+
+    .story-bear-trail {
+      width: 28px;
+      height: 32px;
+      opacity: 0.64;
+    }
+
+    .story-bear-marker svg,
+    .story-bear-trail svg {
+      animation: bearMarkerBob 1.7s ease-in-out infinite;
+    }
+
+    @keyframes bearMarkerBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px) rotate(2deg); }
+    }
+
+    .story-flow > :not(.story-decor) {
       position: relative;
       z-index: 1;
     }
@@ -516,7 +590,32 @@
     .tilt-soft-l { --tilt: -1.5deg; transform: perspective(900px) rotateZ(var(--tilt)); }
     .tilt-soft-r { --tilt: 1.5deg; transform: perspective(900px) rotateZ(var(--tilt)); }
 
+    .story-wave-single.reveal:not(.show) .polaroid,
+    .story-wave-pair.reveal:not(.show) .polaroid {
+      opacity: 0;
+      transform: perspective(900px) translateY(14px) rotateZ(calc(var(--tilt, 0deg) + 1deg));
+    }
+
+    .story-wave-single.reveal.show .polaroid,
+    .story-wave-pair.reveal.show .polaroid {
+      opacity: 1;
+      transform: perspective(900px) translateY(0) rotateZ(var(--tilt, 0deg));
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
     .polaroid:active {
+      transform: perspective(900px) scale(0.97) rotateZ(0deg);
+    }
+
+    @media (hover: hover) {
+      .story-wave-single.reveal.show .polaroid:hover,
+      .story-wave-pair.reveal.show .polaroid:hover {
+        transform: perspective(900px) rotateX(-2deg) rotateY(3deg) rotateZ(var(--tilt)) translateY(-4px);
+      }
+    }
+
+    .story-wave-single.reveal.show .polaroid:active,
+    .story-wave-pair.reveal.show .polaroid:active {
       transform: perspective(900px) scale(0.97) rotateZ(0deg);
     }
 
@@ -885,22 +984,20 @@
   <!-- Ambient Sparkles -->
   <div class="ambient-layer" id="ambient"></div>
 
-  <div class="companion" id="companion" aria-hidden="true">
-    <div class="companion-tail"></div>
-    <div class="companion-cat">
-      <span class="cat-eye"></span>
-      <span class="cat-eye"></span>
-      <span class="cat-mouth">⌣</span>
-    </div>
-  </div>
-
   <!-- Single Entry Screen -->
   <div id="entryGate">
+    <div class="gate-fireworks" id="gateFireworks" aria-hidden="true"></div>
+    <div class="gate-doodles" aria-hidden="true">
+      <span class="gate-doodle gate-doodle-star">✦</span>
+      <span class="gate-doodle gate-doodle-confetti"></span>
+      <span class="gate-doodle gate-doodle-dot"></span>
+      <span class="gate-doodle gate-doodle-stamp">2027</span>
+    </div>
     <div class="gate-card">
       <div class="gate-badge">New Year 2027 ✨</div>
       <div class="gate-title">Wishing you the Happiest New year to my sabse pyaariii Noooob 😭💕</div>
       <p class="gate-sub">Now Take a deep breath and tap below</p>
-      <button class="open-btn" onclick="openWebsite()">Noob Click here 💖</button>
+      <button class="open-btn" onclick="openWebsite(event)">Noob Click here 💖</button>
     </div>
   </div>
 
@@ -931,6 +1028,95 @@
       </div>
 
       <div class="story-flow">
+        <svg class="story-decor story-path" viewBox="0 0 400 2400" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            id="storyPath"
+            class="story-path-line"
+            pathLength="1" />
+        </svg>
+
+        <div class="story-decor story-doodles" aria-hidden="true">
+          <svg class="story-doodle paw-print" viewBox="0 0 40 40" style="left: 88%; top: 15%;">
+            <ellipse cx="20" cy="25" rx="9" ry="7" />
+            <circle cx="9" cy="14" r="3.5" />
+            <circle cx="17" cy="9" r="3.5" />
+            <circle cx="25" cy="9" r="3.5" />
+            <circle cx="32" cy="15" r="3.5" />
+          </svg>
+
+          <svg class="story-doodle paper-plane" viewBox="0 0 40 32" style="left: 83%; top: 27%;">
+            <path d="M3 7 37 2 23 29 18 17 3 7Z" />
+            <path d="m18 17 19-15" />
+            <path d="M18 17 9 19" />
+          </svg>
+
+          <svg class="story-doodle" viewBox="0 0 40 40" style="left: 3%; top: 39%;">
+            <path d="m20 3 4.2 11.4L36 16l-9.2 7.2L30 35l-10-6.7L10 35l3.2-11.8L4 16l11.8-1.6L20 3Z" />
+            <path d="M4 5 5 8M35 29l1 3" />
+          </svg>
+
+          <svg class="story-doodle" viewBox="0 0 40 40" style="left: 89%; top: 50%;">
+            <path d="M20 34 7.5 22C-1 13 10 4 17 12l3 3 3-3c7-8 18 1 9.5 10L20 34Z" />
+            <path d="M3 32q5-4 9 0t9 0" />
+          </svg>
+
+          <svg class="story-doodle paw-print" viewBox="0 0 40 40" style="left: 4%; top: 67%;">
+            <ellipse cx="20" cy="25" rx="9" ry="7" />
+            <circle cx="9" cy="14" r="3.5" />
+            <circle cx="17" cy="9" r="3.5" />
+            <circle cx="25" cy="9" r="3.5" />
+            <circle cx="32" cy="15" r="3.5" />
+          </svg>
+
+          <svg class="story-doodle" viewBox="0 0 48 40" style="left: 84%; top: 82%;">
+            <path d="M3 22c8-16 13 16 22 0s14-12 20-3" />
+            <path d="m39 12 6 7-8 1" />
+            <path d="M10 8q3-5 6 0t6 0" />
+          </svg>
+        </div>
+
+        <div class="story-decor story-bear-marker" id="storyBearMarker" aria-hidden="true">
+          <svg viewBox="0 0 40 46">
+            <g class="bear-fill" stroke="rgba(225, 26, 69, 0.38)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="20" cy="31" rx="12" ry="13" />
+              <circle cx="10" cy="10" r="6" />
+              <circle cx="30" cy="10" r="6" />
+              <circle cx="20" cy="18" r="13" />
+            </g>
+            <ellipse class="bear-belly" cx="20" cy="32" rx="7" ry="8" />
+            <circle cx="16" cy="17" r="1" fill="var(--red)" />
+            <circle cx="24" cy="17" r="1" fill="var(--red)" />
+            <path d="M18 22 Q20 24 22 22" fill="none" stroke="rgba(225, 26, 69, 0.55)" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="story-decor story-bear-trail" data-path-position="0.24" aria-hidden="true">
+          <svg viewBox="0 0 40 46">
+            <g class="bear-fill" stroke="rgba(225, 26, 69, 0.34)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="20" cy="31" rx="12" ry="13" />
+              <circle cx="10" cy="10" r="6" />
+              <circle cx="30" cy="10" r="6" />
+              <circle cx="20" cy="18" r="13" />
+            </g>
+            <ellipse class="bear-belly" cx="20" cy="32" rx="7" ry="8" />
+            <circle cx="16" cy="17" r="1" fill="var(--red)" />
+            <circle cx="24" cy="17" r="1" fill="var(--red)" />
+            <path d="M18 22 Q20 24 22 22" fill="none" stroke="rgba(225, 26, 69, 0.55)" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="story-decor story-bear-trail" data-path-position="0.68" aria-hidden="true">
+          <svg viewBox="0 0 40 46">
+            <g class="bear-fill" stroke="rgba(225, 26, 69, 0.34)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="20" cy="31" rx="12" ry="13" />
+              <circle cx="10" cy="10" r="6" />
+              <circle cx="30" cy="10" r="6" />
+              <circle cx="20" cy="18" r="13" />
+            </g>
+            <ellipse class="bear-belly" cx="20" cy="32" rx="7" ry="8" />
+            <circle cx="16" cy="17" r="1" fill="var(--red)" />
+            <circle cx="24" cy="17" r="1" fill="var(--red)" />
+            <path d="M18 22 Q20 24 22 22" fill="none" stroke="rgba(225, 26, 69, 0.55)" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
 
         <!-- Wave 1: Single -->
         <div class="story-wave-single left reveal">
@@ -954,7 +1140,7 @@
 
         <!-- Quote 1 -->
         <div class="story-quote reveal">
-          <p>“Some people carry a quiet kind of warmth that makes everything around them feel lighter.”</p>
+          <p>“Some people carry a quiet kind of warmth that makes everything around them feel lighter except us 😂”</p>
         </div>
 
         <!-- Wave 3: Single -->
@@ -1133,19 +1319,49 @@
     </footer>
   </main>
 
-  <!-- Centered Letter Modal Popup -->
+<!-- Centered Letter Modal Popup -->
   <div class="letter-modal" id="letterModal" onclick="outsideCloseLetter(event)">
     <div class="letter-modal-card">
       <button class="modal-close" onclick="closeLetterModal()" aria-label="Close letter">×</button>
       <h3>Dear Aastha,</h3>
       <p>
-        Naya saal aate hi sab log resolutions aur plans ki baat karte hain, par mere liye 2026 ki sabse achhi baat kuch simple si smiles aur moments the jo tumhari wajah se special lage.
+        Huh? Ab letter mein aur kitni jhooti tarif karun? Itni bhi acchi toh nahin hai yeh 🤔 Upar se kitna gussa karti hai, kitna tang karti hai 😞 Upar se dekho, mujhe tang karne ke baad chehre par smile toh dekho, kitni cute bhi toh lagti hai hmm umm 🤣🤔
       </p>
       <p>
-        I just wanted to put together something small and bright to wish you the absolute best for 2027. Keep glowing, stay exactly as kind and genuine as you are, and never stop smiling—it really suits you.
+        Aastha noob, thank you 🩷 Mere ko itna zyada tolerate karne ke liye, hamesha mere itne saare questions ka reply aur mere behaviour ko jhelne ke liye. I think 2027 mein mujhe apna level aur badhana chahiye ✋🏻🙂✋🏻
       </p>
       <p>
-        Happy New Year 2027. Wishing you a year full of warmth, luck, and really good memories.
+        But honestly noob, ek cheez chahta hoon. Tum acche se rehna, aur tum rehti bhi ho, but kabhi kahin na kahin tum kisi external factor, kisi logon, kisi ki baat ko pakad ke baithi rehti ho. Uske wajah se apna mood kharab karti ho. Toh yeh sab woh log sahi nahin hain, pata hai, but yeh bhi nahin bol sakta ki kuch type aur tum kar lo. Bas wahi hai ki tum darpok toh nahin ho meri tarah, toh tum jawab deti ho na, woh karo 🥺
+      </p>
+      <p>
+        But kuch bhi aisa na ho kabhi ki jiski wajah se tumko koi problem ho. Bas wahi ek cheez jo dar lagta hai, kyunki tum wahan rehti ho aur jab bhi kuch sunne mein aata hai toh accha nahin lagta hai ki yeh hua, woh hua. I don't want to make this letter a lecture either 🥺
+      </p>
+      <p>
+        But tum theek nahin rahogi toh bahhh, phir maza hi nahin aayega. More than 200 se zyada hi photos ho gaye, aur har ek photo mein itni smile pyari si lagti hai tumhari. Bas hamesha usi ko dekhkar lagta hai ki yes, yeh acchi hai, enjoy kar rahi hai, sab accha hai.
+      </p>
+      <p>
+        Aur jo ek aur cheez hai, bas jo hum kehte hain, please woh sab baat karna jo mana kiya hai. Matlab tumko pata hai na kya, woh sab cheez sahi nahin hai noob. Okii, yeh baat maanna meri plzz. Koi bhi cheez ho, tumko problem degi ya wahan par kisi ke influence mein aakar ya saath mein masti karne ke liye kuch aisa nahin karna hai, okk. Baat manogi na? Is baat ka reply karna mujhe alag se 🥺
+      </p>
+      <p>
+        Mummy aur papa ko bhi Happy New Year keh dena. Woh dono bhi acche log hain waise. Bhool mat jaana, aur chaho toh mummy aur Chikuu ko bhi meri taraf se keh dena ek baar, agar dono itni raat ko sabzi laane nahin gayi ho toh 🥹🫰🏻
+      </p>
+      <p>
+        Kisi bhi result se na, aur koi kuch bhi ho, tum humko bolne ki koshish nahin karna. Hum bahut marenge phir tum kahin bhi ho, kya bhi ho. Aur tum chahe main bhi jitna bhi chalao, but humko pata hona chahiye ki tum theek ho ya nahin ho aur humse kabhi koi baat chhupa nahin rahi hai. Aur tum hamesha sach bolti ho, per tab bhi main bol raha hoon....
+      </p>
+      <p>
+        I don't know if God exists or not, but tumko tang karte rehna, uske upar laser beam chala de woo...
+      </p>
+      <p>
+        Aaj jis jis ke wajah se hum dono mile the na, for example Daniel, jiski wajah se hum log exam ke baad bhi baat karna shuru kiye the, aur phir woh Simran ko farewell ka kuch banana tha, jiski wajah se tum us raat ko call ki thi, jab hum pehli baar itna zyada baat kiye the. Usi din samajh gaya tha tum bahut chipku ho, aur usi din se na, tumne aadat lagwa di humko apni. Dono ab tumko sahi se rehna hoga, hum nahin badal sakte 🥺
+      </p>
+      <p>
+        Aur mere ko hamesha tang karti rehna, ek toh zaleel kar dena agar hum bhi kuch karein, but zyada time gussa aur naraaz nahin hona, ok.
+      </p>
+      <p>
+        Now word limit hit hone wala. Let me write the conclusion line. Baki main kal call par continue kar lunga 😭 Tum yeh sab kuch aaj dekh ke kitna hans rahi hogi 🫶🏻🩷😭 Pyaaruuu si noob.
+      </p>
+      <p>
+        So the conclusion is yes, Happy New Year 2027, wishing you a year of full warmth, luck and really good good memories.
       </p>
       <div class="letter-sign">— Always cheering for you ✨</div>
     </div>
@@ -1160,27 +1376,62 @@
     // Floating ambient sparkles
     const ambient = document.getElementById('ambient');
     const icons = ['✦', '♥', '·'];
-    const heartFloaters = [];
+    const heartPositions = [1, 4, 7, 9];
+    const largeHeartPosition = heartPositions[Math.floor(Math.random() * heartPositions.length)];
     for (let i = 0; i < 10; i++) {
       const el = document.createElement('div');
       el.className = 'floater';
-      el.innerText = icons[Math.floor(Math.random() * icons.length)];
+      const isHeart = heartPositions.includes(i);
+      el.innerText = isHeart ? '♥' : icons[Math.floor(Math.random() * 2) * 2];
       el.style.left = Math.random() * 100 + 'vw';
       el.style.fontSize = (13 + Math.random() * 14) + 'px';
       el.style.animationDuration = (10 + Math.random() * 11) + 's';
       el.style.animationDelay = (Math.random() * 6) + 's';
-      if (el.innerText === '♥') heartFloaters.push(el);
+      if (i === largeHeartPosition) el.classList.add('floater-large');
       ambient.appendChild(el);
-    }
-    const largeHeartCount = heartFloaters.length ? Math.max(1, Math.round(heartFloaters.length * 0.2)) : 0;
-    for (let i = 0; i < largeHeartCount; i++) {
-      const randomIndex = Math.floor(Math.random() * heartFloaters.length);
-      heartFloaters.splice(randomIndex, 1)[0].classList.add('floater-large');
     }
 
     // Entry button -> Opens site & starts song at ultra-soft 3% volume
     const audio = document.getElementById('bgMusic');
-    function openWebsite() {
+    function createGateBurst(x, y, particleCount, spread) {
+      const burst = document.createElement('span');
+      const colors = ['#E11A45', '#EDC92C', '#E3AFC9'];
+      burst.className = 'gate-burst';
+      burst.style.left = `${x}px`;
+      burst.style.top = `${y}px`;
+      for (let i = 0; i < particleCount; i++) {
+        const spark = document.createElement('span');
+        const angle = (360 / particleCount) * i + (Math.random() * 12 - 6);
+        const distance = spread * (0.55 + Math.random() * 0.45);
+        spark.className = 'gate-spark';
+        spark.style.setProperty('--spark-angle', `${angle}deg`);
+        spark.style.setProperty('--spark-travel', `-${distance}px`);
+        spark.style.setProperty('--spark-color', colors[i % colors.length]);
+        burst.appendChild(spark);
+      }
+      document.getElementById('gateFireworks').appendChild(burst);
+      window.setTimeout(() => burst.remove(), 1250);
+    }
+
+    const gateCardRect = document.querySelector('.gate-card').getBoundingClientRect();
+    window.requestAnimationFrame(() => {
+      const gateRect = document.getElementById('entryGate').getBoundingClientRect();
+      createGateBurst(
+        gateCardRect.left - gateRect.left - 18,
+        gateCardRect.top - gateRect.top + 26,
+        12,
+        38
+      );
+    });
+
+    function openWebsite(event) {
+      const gate = document.getElementById('entryGate');
+      const gateRect = gate.getBoundingClientRect();
+      const buttonRect = event.currentTarget.getBoundingClientRect();
+      const cardRect = gate.querySelector('.gate-card').getBoundingClientRect();
+      const burstX = cardRect.left - gateRect.left - 8;
+      const burstY = event.detail ? event.clientY - gateRect.top : buttonRect.top + buttonRect.height / 2 - gateRect.top;
+      createGateBurst(burstX, burstY, 14, 42);
       document.getElementById('entryGate').classList.add('hidden');
       const root = document.documentElement;
       const previousScrollBehavior = root.style.scrollBehavior;
@@ -1201,7 +1452,6 @@
 
     // Hide header on scroll down, show again only when at top
     const topNav = document.getElementById('topNav');
-    const companion = document.getElementById('companion');
     let lastScrollY = window.scrollY;
     window.addEventListener('scroll', () => {
       const currentY = window.scrollY;
@@ -1210,8 +1460,6 @@
       } else if (currentY < 60) {
         topNav.classList.remove('nav-hidden');
       }
-      companion.style.setProperty('--companion-drift', `${Math.sin(currentY / 180) * 8}px`);
-      companion.style.setProperty('--companion-tilt', `${Math.sin(currentY / 140) * 7}deg`);
       lastScrollY = currentY;
     }, { passive: true });
 
@@ -1224,6 +1472,111 @@
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Draw the story path and move its teddy marker with page scroll progress.
+    const storyFlow = document.querySelector('.story-flow');
+    const storySvg = document.querySelector('.story-path');
+    const storyPath = document.getElementById('storyPath');
+    const storyBearMarker = document.getElementById('storyBearMarker');
+    const storyBearDoodles = document.querySelectorAll('.story-bear-trail');
+    let storyPathLength = 0;
+    let storyFrame = null;
+    let storyBearFrame = null;
+    let storyBearCurrent = null;
+    let storyBearTarget = null;
+    function buildStoryTrail() {
+      const width = Math.max(1, storyFlow.clientWidth);
+      const height = Math.max(1, storyFlow.scrollHeight);
+      storySvg.style.height = `${height}px`;
+      storySvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      const rows = Array.from(storyFlow.children).filter(row => row.matches('.story-wave-single, .story-wave-pair, .story-quote'));
+      const points = [{ x: width / 2, y: 0 }];
+      let quoteIndex = 0;
+      rows.forEach(row => {
+        let x = width / 2;
+        if (row.classList.contains('story-wave-single')) {
+          x = row.classList.contains('left') ? width * 0.94 : width * 0.06;
+        } else if (row.classList.contains('story-quote')) {
+          x = quoteIndex++ % 2 === 0 ? width * 0.94 : width * 0.06;
+        }
+        points.push({ x: x, y: row.offsetTop + row.offsetHeight / 2 });
+      });
+      points.push({ x: width / 2, y: height });
+
+      const sway = Math.min(22, width * 0.055);
+      let pathData = `M ${points[0].x} ${points[0].y}`;
+      for (let i = 1; i < points.length; i++) {
+        const from = points[i - 1];
+        const to = points[i];
+        const direction = i % 2 === 0 ? 1 : -1;
+        const distanceY = to.y - from.y;
+        pathData += ` C ${from.x + sway * direction} ${from.y + distanceY * 0.35}, ${to.x - sway * direction} ${to.y - distanceY * 0.35}, ${to.x} ${to.y}`;
+      }
+      storyPath.setAttribute('d', pathData);
+      storyPathLength = storyPath.getTotalLength();
+      scheduleStoryPathUpdate();
+    }
+    function getStoryBearPosition(distance, svgRect) {
+      const point = storyPath.getPointAtLength(distance);
+      const before = storyPath.getPointAtLength(Math.max(0, distance - 3));
+      const after = storyPath.getPointAtLength(Math.min(storyPathLength, distance + 3));
+      const viewBox = storySvg.viewBox.baseVal;
+      const scaleX = svgRect.width / viewBox.width;
+      const scaleY = svgRect.height / viewBox.height;
+      const angle = Math.atan2((after.y - before.y) * scaleY, (after.x - before.x) * scaleX) * 180 / Math.PI;
+      return { x: point.x * scaleX, y: point.y * scaleY, angle: angle };
+    }
+    function applyStoryBearPosition(bear, position) {
+      bear.style.setProperty('--marker-x', `${position.x}px`);
+      bear.style.setProperty('--marker-y', `${position.y}px`);
+      bear.style.setProperty('--marker-angle', `${position.angle}deg`);
+    }
+    function positionStoryBear(bear, distance, svgRect) {
+      applyStoryBearPosition(bear, getStoryBearPosition(distance, svgRect));
+    }
+    function animateStoryBear() {
+      storyBearFrame = null;
+      if (!storyBearCurrent || !storyBearTarget) return;
+      const step = (delta, maxStep) => Math.max(-maxStep, Math.min(maxStep, delta * 0.06));
+      const angleDelta = ((storyBearTarget.angle - storyBearCurrent.angle + 540) % 360) - 180;
+      const dx = storyBearTarget.x - storyBearCurrent.x;
+      const dy = storyBearTarget.y - storyBearCurrent.y;
+      const next = {
+        x: storyBearCurrent.x + step(dx, 12),
+        y: storyBearCurrent.y + step(dy, 12),
+        angle: storyBearCurrent.angle + step(angleDelta, 3)
+      };
+      const settled = Math.abs(dx) < 0.2 && Math.abs(dy) < 0.2 && Math.abs(angleDelta) < 0.1;
+      storyBearCurrent = settled ? { ...storyBearTarget } : next;
+      applyStoryBearPosition(storyBearMarker, storyBearCurrent);
+      if (!settled) storyBearFrame = window.requestAnimationFrame(animateStoryBear);
+    }
+    function updateStoryPath() {
+      storyFrame = null;
+      if (storyPathLength <= 0) return;
+      const flowRect = storyFlow.getBoundingClientRect();
+      const trailHeight = Number(storySvg.viewBox.baseVal.height);
+      const progress = Math.max(0, Math.min(1, (window.innerHeight - flowRect.top) / trailHeight));
+      const distance = storyPathLength * progress;
+      const svgRect = storySvg.getBoundingClientRect();
+      storyPath.style.strokeDashoffset = String(1 - progress);
+      storyBearTarget = getStoryBearPosition(distance, svgRect);
+      if (!storyBearCurrent || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        storyBearCurrent = { ...storyBearTarget };
+        applyStoryBearPosition(storyBearMarker, storyBearCurrent);
+      } else if (storyBearFrame === null) {
+        storyBearFrame = window.requestAnimationFrame(animateStoryBear);
+      }
+      storyBearDoodles.forEach(bear => {
+        positionStoryBear(bear, storyPathLength * Number(bear.dataset.pathPosition), svgRect);
+      });
+    }
+    function scheduleStoryPathUpdate() {
+      if (storyFrame === null) storyFrame = window.requestAnimationFrame(updateStoryPath);
+    }
+    buildStoryTrail();
+    window.addEventListener('scroll', scheduleStoryPathUpdate, { passive: true });
+    window.addEventListener('resize', buildStoryTrail);
 
     // Wish Jar Carousel
     const wishes = [
