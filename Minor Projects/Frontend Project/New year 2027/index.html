@@ -863,12 +863,37 @@
       max-width: 460px;
       max-height: 82vh;
       overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(225, 26, 69, 0.45) transparent;
       background: var(--cream);
       color: var(--red);
       border-radius: 26px;
-      padding: 36px 26px 28px;
+      padding: 36px 40px 28px 26px;
       box-shadow: 0 20px 46px rgba(225, 26, 69, 0.24);
       animation: popUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-modal-card::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .letter-modal-card::-webkit-scrollbar-track {
+      background: rgba(225, 26, 69, 0.08);
+      border-radius: 999px;
+    }
+
+    .letter-modal-card::-webkit-scrollbar-thumb {
+      background: rgba(225, 26, 69, 0.42);
+      border: 2px solid #EFECD7;
+      border-radius: 999px;
+    }
+
+    .letter-modal-card::-webkit-scrollbar-thumb:hover {
+      background: rgba(225, 26, 69, 0.68);
+    }
+
+    .letter-modal-card::-webkit-scrollbar-button {
+      display: none;
     }
 
     .modal-close {
