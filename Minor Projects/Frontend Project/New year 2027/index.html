@@ -67,6 +67,11 @@
       opacity: 0.26;
     }
 
+    .floater-large {
+      scale: 1.2;
+      filter: drop-shadow(0 1px 3px rgba(202, 97, 128, 0.18));
+    }
+
     .companion {
       position: fixed;
       z-index: 20;
@@ -158,17 +163,55 @@
 
     /* Single Entry Gate */
     #entryGate {
+      --gate-sky: #9ED3DC;
+      --gate-yellow: #FEFD99;
+      --gate-pink: #FCB7C7;
+      --gate-berry: #CA6180;
       position: fixed;
       inset: 0;
       z-index: 2000;
+      isolation: isolate;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       padding: 24px;
-      background: var(--cream);
+      background: linear-gradient(135deg, var(--gate-sky), var(--gate-yellow) 38%, var(--gate-pink) 72%, var(--gate-berry));
       transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
+    }
+
+    #entryGate::before,
+    #entryGate::after {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #entryGate::before {
+      background:
+        radial-gradient(ellipse at 18% 28%, rgba(158, 211, 220, 0.82), transparent 34%),
+        radial-gradient(ellipse at 80% 34%, rgba(254, 253, 153, 0.68), transparent 32%),
+        radial-gradient(ellipse at 72% 82%, rgba(252, 183, 199, 0.72), transparent 38%);
+      animation: gateCloudDrift 22s ease-in-out infinite alternate;
+    }
+
+    #entryGate::after {
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 22%, rgba(254, 253, 153, 0.72) 0 2px, transparent 3px),
+        radial-gradient(circle at 84% 18%, rgba(158, 211, 220, 0.72) 0 2px, transparent 3px),
+        radial-gradient(circle at 76% 76%, rgba(202, 97, 128, 0.28) 0 3px, transparent 4px),
+        radial-gradient(circle at 22% 82%, rgba(254, 253, 153, 0.58) 0 2px, transparent 3px);
+      animation: gateSparkleDrift 14s ease-in-out infinite alternate;
+    }
+
+    #entryGate > * {
+      position: relative;
+      z-index: 1;
     }
 
     #entryGate.hidden {
@@ -178,13 +221,13 @@
     }
 
     .gate-card {
-      background: var(--rose);
-      border: 1px solid rgba(225, 26, 69, 0.16);
+      background: linear-gradient(145deg, rgba(254, 253, 153, 0.94), rgba(252, 183, 199, 0.94));
+      border: 1px solid rgba(202, 97, 128, 0.34);
       border-radius: 32px;
       padding: 42px 28px;
       max-width: 360px;
       width: 100%;
-      box-shadow: 0 16px 38px rgba(225, 26, 69, 0.12);
+      box-shadow: 0 16px 38px rgba(202, 97, 128, 0.2), 0 0 42px rgba(254, 253, 153, 0.28);
       animation: gateArrive 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -192,8 +235,8 @@
       display: inline-block;
       padding: 6px 14px;
       border-radius: 50px;
-      background: rgba(237, 201, 44, 0.34);
-      color: var(--red);
+      background: rgba(158, 211, 220, 0.68);
+      color: #CA6180;
       font-size: 0.72rem;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -206,12 +249,12 @@
       font-size: 2.3rem;
       line-height: 1.15;
       margin-bottom: 12px;
-      color: var(--red);
+      color: #CA6180;
     }
 
     .gate-sub {
       font-size: 0.96rem;
-      color: rgba(225, 26, 69, 0.88);
+      color: rgba(202, 97, 128, 0.94);
       margin-bottom: 28px;
       line-height: 1.5;
     }
@@ -221,14 +264,14 @@
       border: none;
       padding: 15px 24px;
       border-radius: 50px;
-      background: var(--red);
-      color: var(--cream);
+      background: #CA6180;
+      color: #FEFD99;
       font-family: 'Outfit', sans-serif;
       font-size: 0.98rem;
       font-weight: 600;
       letter-spacing: 0.3px;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(225, 26, 69, 0.2);
+      box-shadow: 0 8px 18px rgba(202, 97, 128, 0.24);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -237,12 +280,22 @@
     }
 
     .open-btn:hover {
-      box-shadow: 0 10px 22px rgba(225, 26, 69, 0.28);
+      box-shadow: 0 10px 22px rgba(202, 97, 128, 0.32);
     }
 
     @keyframes gateArrive {
       from { opacity: 0; transform: translateY(18px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes gateCloudDrift {
+      from { transform: translate3d(-2%, -1%, 0) scale(1); }
+      to { transform: translate3d(2%, 1%, 0) scale(1.05); }
+    }
+
+    @keyframes gateSparkleDrift {
+      from { transform: translate3d(0, -1%, 0); opacity: 0.5; }
+      to { transform: translate3d(0, 1%, 0); opacity: 0.8; }
     }
 
     /* Header (Hides naturally on scroll down) */
@@ -544,6 +597,10 @@
       transform-origin: center bottom;
     }
 
+    .wish-note[hidden] {
+      display: none;
+    }
+
     .wish-note.is-rising {
       animation: noteRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
       box-shadow: 0 12px 24px rgba(237, 201, 44, 0.35);
@@ -576,6 +633,12 @@
       transform: translateX(-50%);
       transform-style: preserve-3d;
       transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+
+    .wish-jar:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 5px;
     }
 
     .wish-jar.is-tapped {
@@ -1035,11 +1098,11 @@
       </div>
       <div class="vibe-box">
         <div class="wish-stage">
-          <div class="wish-note" id="wishNote" aria-live="polite" aria-atomic="true">
-            <div class="vibe-emoji" id="vibeEmoji">🌸</div>
-            <div class="vibe-text" id="vibeText">May 2027 bring you unexpected laughs, peaceful mornings, and every single thing you quietly wish for.</div>
+          <div class="wish-note" id="wishNote" aria-live="polite" aria-atomic="true" hidden>
+            <div class="vibe-emoji" id="vibeEmoji"></div>
+            <div class="vibe-text" id="vibeText"></div>
           </div>
-          <div class="wish-jar" id="wishJar" aria-hidden="true">
+          <div class="wish-jar" id="wishJar" role="button" tabindex="0" aria-label="Draw a wish from the jar" onclick="nextWish()" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); nextWish(); }">
             <div class="jar-lid"></div>
             <div class="jar-body">
               <span class="jar-heart">♥</span>
@@ -1097,6 +1160,7 @@
     // Floating ambient sparkles
     const ambient = document.getElementById('ambient');
     const icons = ['✦', '♥', '·'];
+    const heartFloaters = [];
     for (let i = 0; i < 10; i++) {
       const el = document.createElement('div');
       el.className = 'floater';
@@ -1105,7 +1169,13 @@
       el.style.fontSize = (13 + Math.random() * 14) + 'px';
       el.style.animationDuration = (10 + Math.random() * 11) + 's';
       el.style.animationDelay = (Math.random() * 6) + 's';
+      if (el.innerText === '♥') heartFloaters.push(el);
       ambient.appendChild(el);
+    }
+    const largeHeartCount = heartFloaters.length ? Math.max(1, Math.round(heartFloaters.length * 0.2)) : 0;
+    for (let i = 0; i < largeHeartCount; i++) {
+      const randomIndex = Math.floor(Math.random() * heartFloaters.length);
+      heartFloaters.splice(randomIndex, 1)[0].classList.add('floater-large');
     }
 
     // Entry button -> Opens site & starts song at ultra-soft 3% volume
@@ -1162,24 +1232,34 @@
       { emoji: '🦋', text: 'May you always be surrounded by people who appreciate your energy and make you smile effortlessly.' },
       { emoji: '🌙', text: 'Wishing you calm nights, bright days, and a year that treats you as kindly as you treat others.' }
     ];
-    let wishIdx = 0;
+    let wishIdx = -1;
     function nextWish() {
       const textEl = document.getElementById('vibeText');
+      const emojiEl = document.getElementById('vibeEmoji');
       const noteEl = document.getElementById('wishNote');
       const jarEl = document.getElementById('wishJar');
+      const firstDraw = noteEl.hidden;
       noteEl.classList.remove('is-rising');
       jarEl.classList.remove('is-tapped');
+      wishIdx = (wishIdx + 1) % wishes.length;
+      const wish = wishes[wishIdx];
+      if (firstDraw) {
+        emojiEl.innerText = wish.emoji;
+        textEl.innerText = wish.text;
+        noteEl.hidden = false;
+      }
       void noteEl.offsetWidth;
       void jarEl.offsetWidth;
       noteEl.classList.add('is-rising');
       jarEl.classList.add('is-tapped');
-      textEl.style.opacity = '0';
-      setTimeout(() => {
-        wishIdx = (wishIdx + 1) % wishes.length;
-        document.getElementById('vibeEmoji').innerText = wishes[wishIdx].emoji;
-        textEl.innerText = wishes[wishIdx].text;
-        textEl.style.opacity = '1';
-      }, 180);
+      if (!firstDraw) {
+        textEl.style.opacity = '0';
+        setTimeout(() => {
+          emojiEl.innerText = wish.emoji;
+          textEl.innerText = wish.text;
+          textEl.style.opacity = '1';
+        }, 180);
+      }
       setTimeout(() => jarEl.classList.remove('is-tapped'), 280);
     }
 
