@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>For Aastha — Happy New Year 2027 ✨</title>
+  <script>
+    const originalScrollRestoration = 'scrollRestoration' in history ? history.scrollRestoration : null;
+    if (originalScrollRestoration !== null) history.scrollRestoration = 'manual';
+    if (window.location.hash) {
+      history.replaceState(history.state, '', window.location.pathname + window.location.search);
+    }
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -1105,6 +1112,19 @@
     const audio = document.getElementById('bgMusic');
     function openWebsite() {
       document.getElementById('entryGate').classList.add('hidden');
+      const root = document.documentElement;
+      const previousScrollBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      if (window.location.hash) {
+        history.replaceState(history.state, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      root.scrollTop = 0;
+      document.body.scrollTop = 0;
+      requestAnimationFrame(() => {
+        root.style.scrollBehavior = previousScrollBehavior;
+        if (originalScrollRestoration !== null) history.scrollRestoration = originalScrollRestoration;
+      });
       audio.volume = 0.07; // Super gentle background music even at full phone volume
       audio.play().catch(() => {});
     }
