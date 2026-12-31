@@ -7,16 +7,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Your Exact Pastel Palette */
-      --mint: #96E4D1;
-      --sky: #8ABDE5;
-      --lav: #A980FA;
-      --pink: #FF7AE3;
-
-      --glass-bg: rgba(255, 255, 255, 0.22);
-      --glass-border: rgba(255, 255, 255, 0.45);
-      --ink: #2c2438;
-      --soft-white: #fdfbff;
+      --red: #E11A45;
+      --rose: #E3AFC9;
+      --cream: #EFECD7;
+      --sun: #EDC92C;
+      --glass-bg: rgba(239, 236, 215, 0.78);
+      --glass-border: rgba(225, 26, 69, 0.18);
+      --ink: var(--red);
+      --soft-white: var(--cream);
     }
 
     * {
@@ -35,14 +33,14 @@
       color: var(--ink);
       overflow-x: hidden;
       min-height: 100vh;
-      /* Soft, dreamy pastel mesh using strictly your 4 colors */
-      background:
-        radial-gradient(circle at 10% 10%, rgba(150, 228, 209, 0.85) 0%, transparent 48%),
-        radial-gradient(circle at 90% 18%, rgba(138, 189, 229, 0.85) 0%, transparent 50%),
-        radial-gradient(circle at 18% 55%, rgba(169, 128, 250, 0.65) 0%, transparent 52%),
-        radial-gradient(circle at 85% 75%, rgba(255, 122, 227, 0.65) 0%, transparent 50%),
-        linear-gradient(165deg, #dffaf3 0%, #dbeeff 35%, #eee5ff 70%, #ffe6f9 100%);
-      background-attachment: fixed;
+      background-color: var(--cream);
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(225, 26, 69, 0.018) 0,
+        rgba(225, 26, 69, 0.018) 1px,
+        transparent 1px,
+        transparent 5px
+      );
     }
 
     /* Floating Ambient Sparkles */
@@ -58,7 +56,90 @@
       position: absolute;
       bottom: -40px;
       animation: floatUp linear infinite;
-      opacity: 0.55;
+      color: var(--red);
+      opacity: 0.26;
+    }
+
+    .companion {
+      position: fixed;
+      z-index: 20;
+      right: max(14px, calc((100vw - 600px) / 2));
+      bottom: 12vh;
+      width: 52px;
+      height: 48px;
+      pointer-events: none;
+      transform: translateY(var(--companion-drift, 0px)) rotate(var(--companion-tilt, 0deg));
+      transition: transform 0.25s ease-out;
+    }
+
+    .companion-cat {
+      position: absolute;
+      right: 2px;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 4px);
+      align-content: center;
+      justify-content: center;
+      gap: 4px 8px;
+      width: 42px;
+      height: 36px;
+      border: 2px solid var(--red);
+      border-radius: 48% 48% 45% 45%;
+      background: var(--rose);
+      animation: catBob 2.8s ease-in-out infinite;
+    }
+
+    .companion-cat::before,
+    .companion-cat::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 12px;
+      height: 14px;
+      background: var(--red);
+      clip-path: polygon(50% 0, 0 100%, 100% 100%);
+    }
+
+    .companion-cat::before { left: 3px; }
+    .companion-cat::after { right: 3px; }
+
+    .cat-eye {
+      width: 4px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .cat-mouth {
+      grid-column: 1 / -1;
+      margin-top: -3px;
+      color: var(--red);
+      font: 700 11px/8px 'Outfit', sans-serif;
+    }
+
+    .companion-tail {
+      position: absolute;
+      left: 0;
+      bottom: 10px;
+      width: 17px;
+      height: 14px;
+      border: 2px solid var(--red);
+      border-right-color: transparent;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      transform: rotate(-24deg);
+      transform-origin: right center;
+      animation: tailWiggle 1.8s ease-in-out infinite;
+    }
+
+    @keyframes catBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes tailWiggle {
+      0%, 100% { transform: rotate(-24deg); }
+      50% { transform: rotate(12deg); }
     }
 
     @keyframes floatUp {
@@ -79,11 +160,7 @@
       align-items: center;
       text-align: center;
       padding: 24px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(150, 228, 209, 0.8), transparent 50%),
-        radial-gradient(circle at 80% 25%, rgba(138, 189, 229, 0.8), transparent 50%),
-        radial-gradient(circle at 50% 85%, rgba(255, 122, 227, 0.65), transparent 55%),
-        linear-gradient(145deg, #f0eaff, #e3f5ff);
+      background: var(--cream);
       transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
     }
 
@@ -94,23 +171,22 @@
     }
 
     .gate-card {
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: var(--rose);
+      border: 1px solid rgba(225, 26, 69, 0.16);
       border-radius: 32px;
       padding: 42px 28px;
       max-width: 360px;
       width: 100%;
-      box-shadow: 0 24px 60px rgba(105, 80, 160, 0.18);
+      box-shadow: 0 16px 38px rgba(225, 26, 69, 0.12);
+      animation: gateArrive 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .gate-badge {
       display: inline-block;
       padding: 6px 14px;
       border-radius: 50px;
-      background: rgba(169, 128, 250, 0.18);
-      color: #5b3ca6;
+      background: rgba(237, 201, 44, 0.34);
+      color: var(--red);
       font-size: 0.72rem;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -123,12 +199,12 @@
       font-size: 2.3rem;
       line-height: 1.15;
       margin-bottom: 12px;
-      color: #2c2438;
+      color: var(--red);
     }
 
     .gate-sub {
       font-size: 0.96rem;
-      color: #4f4363;
+      color: rgba(225, 26, 69, 0.88);
       margin-bottom: 28px;
       line-height: 1.5;
     }
@@ -138,19 +214,28 @@
       border: none;
       padding: 15px 24px;
       border-radius: 50px;
-      background: linear-gradient(135deg, var(--lav), var(--pink));
-      color: #fff;
+      background: var(--red);
+      color: var(--cream);
       font-family: 'Outfit', sans-serif;
       font-size: 0.98rem;
       font-weight: 600;
       letter-spacing: 0.3px;
       cursor: pointer;
-      box-shadow: 0 12px 26px rgba(169, 128, 250, 0.38);
-      transition: transform 0.2s ease;
+      box-shadow: 0 8px 18px rgba(225, 26, 69, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .open-btn:active {
       transform: scale(0.95);
+    }
+
+    .open-btn:hover {
+      box-shadow: 0 10px 22px rgba(225, 26, 69, 0.28);
+    }
+
+    @keyframes gateArrive {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* Header (Hides naturally on scroll down) */
@@ -167,11 +252,9 @@
       align-items: center;
       padding: 11px 20px;
       border-radius: 50px;
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 10px 26px rgba(110, 90, 160, 0.14);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 22px rgba(225, 26, 69, 0.1);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
     }
 
@@ -186,7 +269,7 @@
       font-style: italic;
       font-size: 1.05rem;
       font-weight: 700;
-      color: #4b3185;
+      color: var(--red);
     }
 
     .nav-links {
@@ -198,13 +281,13 @@
     }
 
     .nav-links a {
-      color: #3a2d54;
+      color: var(--red);
       text-decoration: none;
       transition: color 0.2s;
     }
 
     .nav-links a:hover {
-      color: #8f4ce6;
+      color: rgba(225, 26, 69, 0.7);
     }
 
     /* Main Content */
@@ -214,6 +297,8 @@
       max-width: 560px;
       margin: 0 auto;
       padding: 96px 18px 80px;
+      perspective: 1200px;
+      transform-style: preserve-3d;
     }
 
     /* Scroll Reveal */
@@ -238,9 +323,9 @@
       display: inline-block;
       padding: 6px 16px;
       border-radius: 50px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      color: #5b3ca6;
+      background: rgba(227, 175, 201, 0.38);
+      border: 1px solid rgba(225, 26, 69, 0.14);
+      color: var(--red);
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 1.5px;
@@ -253,11 +338,11 @@
       font-size: clamp(2.5rem, 10vw, 3.8rem);
       line-height: 1.1;
       margin-bottom: 16px;
-      color: #2c2438;
+      color: var(--red);
     }
 
     .hero h1 span {
-      background: linear-gradient(120deg, #6246d4, #e64bc2);
+      background: linear-gradient(120deg, var(--red), var(--rose));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-style: italic;
@@ -265,7 +350,7 @@
 
     .hero p {
       font-size: 1rem;
-      color: #4b3f60;
+      color: rgba(225, 26, 69, 0.86);
       max-width: 410px;
       margin: 0 auto 28px;
       line-height: 1.65;
@@ -275,12 +360,17 @@
       display: inline-block;
       padding: 13px 28px;
       border-radius: 50px;
-      background: #fff;
-      color: #5b3ca6;
+      background: var(--sun);
+      color: var(--red);
       font-weight: 700;
       font-size: 0.92rem;
       text-decoration: none;
-      box-shadow: 0 12px 26px rgba(105, 80, 160, 0.16);
+      box-shadow: 0 8px 18px rgba(225, 26, 69, 0.12);
+      transition: transform 0.2s ease;
+    }
+
+    .hero-btn:active {
+      transform: translateY(2px);
     }
 
     /* Section Headings */
@@ -293,19 +383,37 @@
       font-family: 'Playfair Display', serif;
       font-size: clamp(1.9rem, 6vw, 2.4rem);
       margin-bottom: 6px;
-      color: #2c2438;
+      color: var(--red);
     }
 
     .sec-head p {
       font-size: 0.9rem;
-      color: #56496b;
+      color: rgba(225, 26, 69, 0.76);
     }
 
     /* STORY JOURNEY (Waves of Single Polaroids + Dual Collages + Quotes) */
     .story-flow {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: 34px;
+      perspective: 1100px;
+    }
+
+    .story-flow::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: 8px;
+      bottom: 8px;
+      left: 50%;
+      border-left: 1px dashed rgba(225, 26, 69, 0.26);
+      pointer-events: none;
+    }
+
+    .story-flow > * {
+      position: relative;
+      z-index: 1;
     }
 
     .story-wave-single {
@@ -329,11 +437,13 @@
     }
 
     .polaroid {
-      background: #fff;
+      background: var(--cream);
       padding: 8px 8px 14px;
       border-radius: 16px;
-      box-shadow: 0 16px 34px rgba(85, 65, 130, 0.16);
+      border: 1px solid rgba(225, 26, 69, 0.12);
+      box-shadow: 0 12px 26px rgba(225, 26, 69, 0.12);
       cursor: pointer;
+      transform-style: preserve-3d;
       transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
 
@@ -341,13 +451,13 @@
       width: 82%;
     }
 
-    .tilt-left { transform: rotate(-2.2deg); }
-    .tilt-right { transform: rotate(2.2deg); }
-    .tilt-soft-l { transform: rotate(-1.5deg); }
-    .tilt-soft-r { transform: rotate(1.5deg); }
+    .tilt-left { --tilt: -2.2deg; transform: perspective(900px) rotateZ(var(--tilt)); }
+    .tilt-right { --tilt: 2.2deg; transform: perspective(900px) rotateZ(var(--tilt)); }
+    .tilt-soft-l { --tilt: -1.5deg; transform: perspective(900px) rotateZ(var(--tilt)); }
+    .tilt-soft-r { --tilt: 1.5deg; transform: perspective(900px) rotateZ(var(--tilt)); }
 
     .polaroid:active {
-      transform: scale(0.97) rotate(0deg);
+      transform: perspective(900px) scale(0.97) rotateZ(0deg);
     }
 
     .polaroid img {
@@ -356,7 +466,7 @@
       object-fit: cover;
       border-radius: 10px;
       display: block;
-      background: #efeaf8;
+      background: var(--rose);
     }
 
     .p-caption {
@@ -364,70 +474,156 @@
       text-align: center;
       font-family: 'Caveat', cursive;
       font-size: 1.35rem;
-      color: #3a2d54;
+      color: var(--red);
       line-height: 1.1;
     }
 
     /* Story Interlude Notes */
     .story-quote {
-      background: rgba(255, 255, 255, 0.52);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(227, 175, 201, 0.25);
+      border: 1px solid rgba(225, 26, 69, 0.14);
       border-radius: 22px;
       padding: 20px 22px;
       text-align: center;
       margin: 6px 0;
-      box-shadow: 0 12px 28px rgba(105, 80, 160, 0.1);
+      box-shadow: 0 8px 18px rgba(225, 26, 69, 0.07);
     }
 
     .story-quote p {
       font-family: 'Playfair Display', serif;
       font-style: italic;
       font-size: 1.12rem;
-      color: #3d2c5e;
+      color: var(--red);
       line-height: 1.5;
     }
 
     /* Wish Jar */
     .vibe-box {
-      background: rgba(255, 255, 255, 0.58);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: rgba(227, 175, 201, 0.22);
+      border: 1px solid rgba(225, 26, 69, 0.16);
       border-radius: 28px;
       padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 18px 40px rgba(105, 80, 160, 0.15);
+      box-shadow: 0 12px 28px rgba(225, 26, 69, 0.1);
+      perspective: 900px;
+    }
+
+    .wish-stage {
+      position: relative;
+      min-height: 270px;
+      margin-bottom: 18px;
+      transform-style: preserve-3d;
+    }
+
+    .wish-note {
+      position: absolute;
+      z-index: 2;
+      top: 12px;
+      left: 50%;
+      width: min(100%, 380px);
+      padding: 14px 18px 12px;
+      border: 1px solid rgba(225, 26, 69, 0.2);
+      border-radius: 15px 15px 12px 12px;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 27px,
+          rgba(225, 26, 69, 0.08) 28px
+        ),
+        var(--cream);
+      box-shadow: 0 8px 18px rgba(225, 26, 69, 0.12);
+      transform: translateX(-50%) rotate(-1deg);
+      transform-origin: center bottom;
+    }
+
+    .wish-note.is-rising {
+      animation: noteRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+      box-shadow: 0 12px 24px rgba(237, 201, 44, 0.35);
+    }
+
+    @keyframes noteRise {
+      from { opacity: 0.55; transform: translate(-50%, 52px) rotate(2deg) scale(0.96); }
+      to { opacity: 1; transform: translate(-50%, -40px) rotate(-1deg) scale(1); }
     }
 
     .vibe-emoji {
-      font-size: 2.3rem;
-      margin-bottom: 12px;
+      font-size: 1.8rem;
+      line-height: 1;
+      margin-bottom: 8px;
     }
 
     .vibe-text {
-      font-size: 1.05rem;
-      line-height: 1.65;
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-      color: #342847;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--red);
       transition: opacity 0.25s ease;
     }
 
+    .wish-jar {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 154px;
+      height: 142px;
+      transform: translateX(-50%);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease;
+    }
+
+    .wish-jar.is-tapped {
+      transform: translateX(-50%) rotateX(-4deg) scale(0.98);
+    }
+
+    .jar-body {
+      position: absolute;
+      inset: 20px 4px 0;
+      overflow: hidden;
+      border: 2px solid rgba(225, 26, 69, 0.34);
+      border-radius: 20px 20px 34px 34px;
+      background: linear-gradient(135deg, rgba(239, 236, 215, 0.72), rgba(227, 175, 201, 0.48));
+      box-shadow: inset 6px 0 0 rgba(239, 236, 215, 0.55), 0 10px 18px rgba(225, 26, 69, 0.1);
+    }
+
+    .jar-lid {
+      position: absolute;
+      z-index: 1;
+      top: 10px;
+      left: 22px;
+      width: 110px;
+      height: 18px;
+      border: 2px solid rgba(225, 26, 69, 0.5);
+      border-radius: 8px;
+      background: var(--sun);
+      box-shadow: 0 4px 0 rgba(225, 26, 69, 0.12);
+    }
+
+    .jar-heart {
+      position: absolute;
+      color: var(--red);
+      font-size: 1.2rem;
+      opacity: 0.82;
+    }
+
+    .jar-heart:nth-child(1) { left: 24px; bottom: 18px; transform: rotate(-12deg); }
+    .jar-heart:nth-child(2) { right: 24px; bottom: 28px; color: var(--sun); transform: rotate(12deg); }
+    .jar-heart:nth-child(3) { left: 62px; bottom: 12px; color: var(--rose); transform: rotate(6deg); }
+
     .vibe-btn {
-      border: none;
+      border: 1px solid rgba(225, 26, 69, 0.18);
       padding: 12px 26px;
       border-radius: 50px;
-      background: linear-gradient(135deg, var(--mint), var(--sky), var(--lav));
-      color: #241d35;
+      background: var(--red);
+      color: var(--cream);
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
-      box-shadow: 0 10px 22px rgba(138, 189, 229, 0.38);
+      box-shadow: 0 8px 18px rgba(225, 26, 69, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .vibe-btn:hover {
+      box-shadow: 0 10px 22px rgba(225, 26, 69, 0.28);
     }
 
     .vibe-btn:active {
@@ -439,16 +635,15 @@
       width: 100%;
       max-width: 440px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.58);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: rgba(227, 175, 201, 0.22);
+      border: 1px solid rgba(225, 26, 69, 0.16);
       border-radius: 28px;
       padding: 32px 22px;
       text-align: center;
       cursor: pointer;
-      box-shadow: 0 18px 40px rgba(105, 80, 160, 0.15);
+      box-shadow: 0 12px 28px rgba(225, 26, 69, 0.1);
       transition: transform 0.25s ease;
+      transform-style: preserve-3d;
     }
 
     .envelope-trigger:active {
@@ -460,12 +655,12 @@
       height: 72px;
       margin: 0 auto 14px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--lav), var(--pink));
+      background: var(--sun);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.8rem;
-      box-shadow: 0 12px 24px rgba(255, 122, 227, 0.4);
+      box-shadow: 0 8px 18px rgba(225, 26, 69, 0.16);
       animation: heartbeat 2.2s infinite;
     }
 
@@ -479,7 +674,7 @@
       position: fixed;
       inset: 0;
       z-index: 1600;
-      background: rgba(34, 26, 48, 0.58);
+      background: rgba(225, 26, 69, 0.52);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: none;
@@ -499,11 +694,11 @@
       max-width: 460px;
       max-height: 82vh;
       overflow-y: auto;
-      background: #fffdfb;
-      color: #2c2230;
+      background: var(--cream);
+      color: var(--red);
       border-radius: 26px;
       padding: 36px 26px 28px;
-      box-shadow: 0 28px 65px rgba(20, 14, 34, 0.35);
+      box-shadow: 0 20px 46px rgba(225, 26, 69, 0.24);
       animation: popUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -516,21 +711,21 @@
       height: 36px;
       border-radius: 50%;
       border: none;
-      background: #f2ebff;
-      color: #5b3ca6;
+      background: var(--sun);
+      color: var(--red);
       font-size: 1.4rem;
       line-height: 1;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(91, 60, 166, 0.16);
+      box-shadow: 0 4px 12px rgba(225, 26, 69, 0.12);
     }
 
     .letter-modal-card h3 {
       font-family: 'Caveat', cursive;
       font-size: 2rem;
-      color: #6b3ec7;
+      color: var(--red);
       margin-bottom: 12px;
     }
 
@@ -538,14 +733,14 @@
       font-size: 0.98rem;
       line-height: 1.75;
       margin-bottom: 14px;
-      color: #3c324a;
+      color: rgba(225, 26, 69, 0.88);
     }
 
     .letter-sign {
       font-family: 'Caveat', cursive;
       font-size: 1.75rem;
       text-align: right;
-      color: #d649b2;
+      color: var(--red);
       margin-top: 12px;
     }
 
@@ -564,8 +759,7 @@
       position: fixed;
       inset: 0;
       z-index: 1700;
-      background: rgba(20, 16, 28, 0.9);
-      backdrop-filter: blur(10px);
+      background: rgba(225, 26, 69, 0.94);
       display: none;
       justify-content: center;
       align-items: center;
@@ -580,14 +774,36 @@
       max-width: 100%;
       max-height: 85vh;
       border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 16px 38px rgba(225, 26, 69, 0.34);
     }
 
     footer {
       text-align: center;
       margin-top: 64px;
       font-size: 0.82rem;
-      color: #5b4c73;
+      color: rgba(225, 26, 69, 0.76);
+    }
+
+    @media (hover: hover) {
+      .polaroid:hover {
+        transform: perspective(900px) rotateX(-2deg) rotateY(3deg) rotateZ(var(--tilt)) translateY(-4px);
+        box-shadow: 0 18px 32px rgba(225, 26, 69, 0.18);
+      }
+
+      .envelope-trigger:hover {
+        transform: perspective(800px) rotateX(2deg) translateY(-3px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -598,6 +814,15 @@
 
   <!-- Ambient Sparkles -->
   <div class="ambient-layer" id="ambient"></div>
+
+  <div class="companion" id="companion" aria-hidden="true">
+    <div class="companion-tail"></div>
+    <div class="companion-cat">
+      <span class="cat-eye"></span>
+      <span class="cat-eye"></span>
+      <span class="cat-mouth">⌣</span>
+    </div>
+  </div>
 
   <!-- Single Entry Screen -->
   <div id="entryGate">
@@ -628,7 +853,7 @@
       <a href="#moments" class="hero-btn">Start the Journey ↓</a>
     </section>
 
-    <!-- Story-Flow Photo Journey (All 23 Exact Photos) -->
+    <!-- Story-Flow Photo Journey (All 22 Photos) -->
     <section id="moments">
       <div class="sec-head reveal">
         <h2>Little Moments</h2>
@@ -682,15 +907,7 @@
           </div>
         </div>
 
-        <!-- Wave 5: Single -->
-        <div class="story-wave-single left reveal">
-          <div class="polaroid tilt-left" onclick="openLightbox(this)">
-            <img src="images/IMG_20240626_121031_596.jpg" alt="A woman taking a mirror selfie in a black outfit" loading="lazy">
-            <div class="p-caption">Mirror Selfie ✨</div>
-          </div>
-        </div>
-
-        <!-- Wave 6: Pair -->
+        <!-- Wave 5: Pair -->
         <div class="story-wave-pair reveal">
           <div class="polaroid tilt-soft-l" onclick="openLightbox(this)">
             <img src="images/IMG_20260422_201755_899.jpg" alt="Memory" loading="lazy">
@@ -707,7 +924,7 @@
           <p>“Here’s to the candid moments, the effortless grace, and all the little smiles in between.”</p>
         </div>
 
-        <!-- Wave 7: Pair -->
+        <!-- Wave 6: Pair -->
         <div class="story-wave-pair reveal">
           <div class="polaroid tilt-soft-r" onclick="openLightbox(this)">
             <img src="images/IMG_20260422_201823_433_edit_41210102266153.jpg" alt="Memory" loading="lazy">
@@ -719,7 +936,7 @@
           </div>
         </div>
 
-        <!-- Wave 8: Single -->
+        <!-- Wave 7: Single -->
         <div class="story-wave-single right reveal">
           <div class="polaroid tilt-right" onclick="openLightbox(this)">
             <img src="images/IMG_20260422_202048_339.jpg" alt="Memory" loading="lazy">
@@ -727,7 +944,7 @@
           </div>
         </div>
 
-        <!-- Wave 9: Pair -->
+        <!-- Wave 8: Pair -->
         <div class="story-wave-pair reveal">
           <div class="polaroid tilt-soft-l" onclick="openLightbox(this)">
             <img src="images/IMG_20260422_202050_134.jpg" alt="Memory" loading="lazy">
@@ -739,7 +956,7 @@
           </div>
         </div>
 
-        <!-- Wave 10: Single -->
+        <!-- Wave 9: Single -->
         <div class="story-wave-single left reveal">
           <div class="polaroid tilt-left" onclick="openLightbox(this)">
             <img src="images/IMG_20260422_202055_284.jpg" alt="Memory" loading="lazy">
@@ -747,7 +964,7 @@
           </div>
         </div>
 
-        <!-- Wave 11: Pair -->
+        <!-- Wave 10: Pair -->
         <div class="story-wave-pair reveal">
           <div class="polaroid tilt-soft-r" onclick="openLightbox(this)">
             <img src="images/IMG-20260905-WA0004.jpg" alt="Memory" loading="lazy">
@@ -764,7 +981,7 @@
           <p>“Every version of you deserves calm mornings, loud laughs, and a year that treats you gently.”</p>
         </div>
 
-        <!-- Wave 12: Pair -->
+        <!-- Wave 11: Pair -->
         <div class="story-wave-pair reveal">
           <div class="polaroid tilt-soft-l" onclick="openLightbox(this)">
             <img src="images/IMG-20261108-WA0009.jpg" alt="Memory" loading="lazy">
@@ -776,7 +993,7 @@
           </div>
         </div>
 
-        <!-- Wave 13: Pair -->
+        <!-- Wave 12: Pair -->
         <div class="story-wave-pair reveal">
           <div class="polaroid tilt-soft-r" onclick="openLightbox(this)">
             <img src="images/IMG-20261108-WA0011.jpg" alt="Memory" loading="lazy">
@@ -788,7 +1005,7 @@
           </div>
         </div>
 
-        <!-- Wave 14: Pair (Screenshots) -->
+        <!-- Wave 13: Pair (Screenshots) -->
         <div class="story-wave-pair reveal">
           <div class="polaroid tilt-soft-l" onclick="openLightbox(this)">
             <img src="images/Screenshot_20240929_110059_com_hihonor_photos_SlotAlbumActivity.jpg" alt="Memory" loading="lazy">
@@ -807,12 +1024,24 @@
     <section id="wishjar" class="reveal">
       <div class="sec-head">
         <h2>Wish Jar</h2>
-        <p>Tap the button for a fresh wish ✨</p>
+        <p>Draw a little wish from the jar ✨</p>
       </div>
       <div class="vibe-box">
-        <div class="vibe-emoji" id="vibeEmoji">🌸</div>
-        <div class="vibe-text" id="vibeText">May 2027 bring you unexpected laughs, peaceful mornings, and every single thing you quietly wish for.</div>
-        <button class="vibe-btn" onclick="nextWish()">Another Wish ✨</button>
+        <div class="wish-stage">
+          <div class="wish-note" id="wishNote" aria-live="polite" aria-atomic="true">
+            <div class="vibe-emoji" id="vibeEmoji">🌸</div>
+            <div class="vibe-text" id="vibeText">May 2027 bring you unexpected laughs, peaceful mornings, and every single thing you quietly wish for.</div>
+          </div>
+          <div class="wish-jar" id="wishJar" aria-hidden="true">
+            <div class="jar-lid"></div>
+            <div class="jar-body">
+              <span class="jar-heart">♥</span>
+              <span class="jar-heart">♥</span>
+              <span class="jar-heart">♥</span>
+            </div>
+          </div>
+        </div>
+        <button class="vibe-btn" onclick="nextWish()">Draw a Wish ✨</button>
       </div>
     </section>
 
@@ -825,7 +1054,7 @@
 
       <div class="envelope-trigger" onclick="openLetterModal()">
         <div class="seal">💌</div>
-        <div style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; color: #3a2d54;">Tap to read</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; color: var(--red);">Tap to read</div>
       </div>
     </section>
 
@@ -860,8 +1089,8 @@
   <script>
     // Floating ambient sparkles
     const ambient = document.getElementById('ambient');
-    const icons = ['✨', '🌸', '💫', '🦋', '🤍'];
-    for (let i = 0; i < 16; i++) {
+    const icons = ['✦', '♥', '·'];
+    for (let i = 0; i < 10; i++) {
       const el = document.createElement('div');
       el.className = 'floater';
       el.innerText = icons[Math.floor(Math.random() * icons.length)];
@@ -882,6 +1111,7 @@
 
     // Hide header on scroll down, show again only when at top
     const topNav = document.getElementById('topNav');
+    const companion = document.getElementById('companion');
     let lastScrollY = window.scrollY;
     window.addEventListener('scroll', () => {
       const currentY = window.scrollY;
@@ -890,6 +1120,8 @@
       } else if (currentY < 60) {
         topNav.classList.remove('nav-hidden');
       }
+      companion.style.setProperty('--companion-drift', `${Math.sin(currentY / 180) * 8}px`);
+      companion.style.setProperty('--companion-tilt', `${Math.sin(currentY / 140) * 7}deg`);
       lastScrollY = currentY;
     }, { passive: true });
 
@@ -913,6 +1145,14 @@
     let wishIdx = 0;
     function nextWish() {
       const textEl = document.getElementById('vibeText');
+      const noteEl = document.getElementById('wishNote');
+      const jarEl = document.getElementById('wishJar');
+      noteEl.classList.remove('is-rising');
+      jarEl.classList.remove('is-tapped');
+      void noteEl.offsetWidth;
+      void jarEl.offsetWidth;
+      noteEl.classList.add('is-rising');
+      jarEl.classList.add('is-tapped');
       textEl.style.opacity = '0';
       setTimeout(() => {
         wishIdx = (wishIdx + 1) % wishes.length;
@@ -920,6 +1160,7 @@
         textEl.innerText = wishes[wishIdx].text;
         textEl.style.opacity = '1';
       }, 180);
+      setTimeout(() => jarEl.classList.remove('is-tapped'), 280);
     }
 
     // Centered Letter Modal
