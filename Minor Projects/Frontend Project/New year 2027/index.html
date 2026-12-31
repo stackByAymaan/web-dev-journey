@@ -7,20 +7,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Your 4 Color Hunt Palettes blended cleanly */
+      /* Your Exact Pastel Palette */
       --mint: #96E4D1;
       --sky: #8ABDE5;
       --lav: #A980FA;
       --pink: #FF7AE3;
-      --crimson: #E11A45;
-      --soft-pink: #E3AFC9;
-      --cream: #FFF6DC;
-      --gold: #EDC92C;
-      --rose: #FA699E;
-      --coral: #FF95A5;
-      --royal: #425B9A;
-      --glass-bg: rgba(255, 255, 255, 0.16);
-      --glass-border: rgba(255, 255, 255, 0.35);
+
+      --glass-bg: rgba(255, 255, 255, 0.22);
+      --glass-border: rgba(255, 255, 255, 0.45);
+      --ink: #2c2438;
+      --soft-white: #fdfbff;
     }
 
     * {
@@ -36,21 +32,20 @@
 
     body {
       font-family: 'Outfit', sans-serif;
-      color: #fff;
+      color: var(--ink);
       overflow-x: hidden;
       min-height: 100vh;
-      /* Seamless, rich flowing mesh gradient instead of blocky rectangles */
+      /* Soft, dreamy pastel mesh using strictly your 4 colors */
       background:
-        radial-gradient(circle at 15% 15%, rgba(150, 228, 209, 0.55) 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(169, 128, 250, 0.65) 0%, transparent 50%),
-        radial-gradient(circle at 20% 55%, rgba(255, 122, 227, 0.55) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(237, 201, 44, 0.35) 0%, transparent 45%),
-        radial-gradient(circle at 50% 95%, rgba(225, 26, 69, 0.55) 0%, transparent 55%),
-        linear-gradient(160deg, #1b2242 0%, #3a2359 35%, #5b1d45 70%, #241936 100%);
+        radial-gradient(circle at 10% 10%, rgba(150, 228, 209, 0.85) 0%, transparent 48%),
+        radial-gradient(circle at 90% 18%, rgba(138, 189, 229, 0.85) 0%, transparent 50%),
+        radial-gradient(circle at 18% 55%, rgba(169, 128, 250, 0.65) 0%, transparent 52%),
+        radial-gradient(circle at 85% 75%, rgba(255, 122, 227, 0.65) 0%, transparent 50%),
+        linear-gradient(165deg, #dffaf3 0%, #dbeeff 35%, #eee5ff 70%, #ffe6f9 100%);
       background-attachment: fixed;
     }
 
-    /* Floating Ambient Hearts & Sparkles */
+    /* Floating Ambient Sparkles */
     .ambient-layer {
       position: fixed;
       inset: 0;
@@ -63,18 +58,17 @@
       position: absolute;
       bottom: -40px;
       animation: floatUp linear infinite;
-      opacity: 0.65;
-      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+      opacity: 0.55;
     }
 
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.75; }
-      85% { opacity: 0.55; }
-      100% { transform: translateY(-112vh) scale(1.25) rotate(22deg); opacity: 0; }
+      20% { opacity: 0.6; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-112vh) scale(1.15) rotate(18deg); opacity: 0; }
     }
 
-    /* Single Entry Gate (Opens Site + Plays 10% Ambient Audio) */
+    /* Single Entry Gate */
     #entryGate {
       position: fixed;
       inset: 0;
@@ -86,9 +80,10 @@
       text-align: center;
       padding: 24px;
       background:
-        radial-gradient(circle at 25% 25%, rgba(169, 128, 250, 0.55), transparent 50%),
-        radial-gradient(circle at 75% 75%, rgba(255, 122, 227, 0.5), transparent 50%),
-        linear-gradient(145deg, #1a1530, #2e1842, #4a1c40);
+        radial-gradient(circle at 20% 20%, rgba(150, 228, 209, 0.8), transparent 50%),
+        radial-gradient(circle at 80% 25%, rgba(138, 189, 229, 0.8), transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(255, 122, 227, 0.65), transparent 55%),
+        linear-gradient(145deg, #f0eaff, #e3f5ff);
       transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
     }
 
@@ -99,40 +94,43 @@
     }
 
     .gate-card {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.55);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 32px;
-      padding: 40px 28px;
+      padding: 42px 28px;
       max-width: 360px;
       width: 100%;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 60px rgba(105, 80, 160, 0.18);
     }
 
     .gate-badge {
       display: inline-block;
       padding: 6px 14px;
       border-radius: 50px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(169, 128, 250, 0.18);
+      color: #5b3ca6;
       font-size: 0.72rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       margin-bottom: 14px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .gate-title {
       font-family: 'Playfair Display', serif;
-      font-size: 2.6rem;
-      line-height: 1.1;
-      margin-bottom: 10px;
+      font-size: 2.3rem;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: #2c2438;
     }
 
     .gate-sub {
-      font-size: 0.92rem;
-      opacity: 0.88;
-      margin-bottom: 26px;
+      font-size: 0.96rem;
+      color: #4f4363;
+      margin-bottom: 28px;
+      line-height: 1.5;
     }
 
     .open-btn {
@@ -140,25 +138,25 @@
       border: none;
       padding: 15px 24px;
       border-radius: 50px;
-      background: linear-gradient(135deg, var(--lav), var(--pink), var(--coral));
+      background: linear-gradient(135deg, var(--lav), var(--pink));
       color: #fff;
       font-family: 'Outfit', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(250, 105, 158, 0.45);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 26px rgba(169, 128, 250, 0.38);
+      transition: transform 0.2s ease;
     }
 
     .open-btn:active {
       transform: scale(0.95);
     }
 
-    /* Sticky Compact Glass Header */
+    /* Header (Hides naturally on scroll down) */
     .top-nav {
       position: fixed;
-      top: 12px;
+      top: 14px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 28px);
@@ -167,50 +165,61 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 18px;
+      padding: 11px 20px;
       border-radius: 50px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.55);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 26px rgba(110, 90, 160, 0.14);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .top-nav.nav-hidden {
+      transform: translate(-50%, -140%);
+      opacity: 0;
+      pointer-events: none;
     }
 
     .brand {
       font-family: 'Playfair Display', serif;
       font-style: italic;
       font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 0.3px;
+      font-weight: 700;
+      color: #4b3185;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
       gap: 14px;
-      font-size: 0.8rem;
-      font-weight: 500;
+      font-size: 0.82rem;
+      font-weight: 600;
     }
 
     .nav-links a {
-      color: #fff;
+      color: #3a2d54;
       text-decoration: none;
-      opacity: 0.88;
+      transition: color 0.2s;
     }
 
-    /* Main Content Container */
+    .nav-links a:hover {
+      color: #8f4ce6;
+    }
+
+    /* Main Content */
     main {
       position: relative;
       z-index: 1;
-      max-width: 680px;
+      max-width: 560px;
       margin: 0 auto;
       padding: 96px 18px 80px;
     }
 
-    /* Reveal Animation */
+    /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(30px);
       transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -219,20 +228,21 @@
       transform: translateY(0);
     }
 
-    /* Hero Section */
+    /* Hero */
     .hero {
       text-align: center;
-      padding: 36px 20px 54px;
+      padding: 36px 12px 52px;
     }
 
     .pill-tag {
       display: inline-block;
       padding: 6px 16px;
       border-radius: 50px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      font-size: 0.78rem;
-      font-weight: 600;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      color: #5b3ca6;
+      font-size: 0.75rem;
+      font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       margin-bottom: 18px;
@@ -240,226 +250,321 @@
 
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 10vw, 4rem);
-      line-height: 1.08;
+      font-size: clamp(2.5rem, 10vw, 3.8rem);
+      line-height: 1.1;
       margin-bottom: 16px;
-      background: linear-gradient(120deg, #ffffff 20%, var(--mint) 55%, var(--pink) 95%);
+      color: #2c2438;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, #6246d4, #e64bc2);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      font-style: italic;
     }
 
     .hero p {
       font-size: 1rem;
-      opacity: 0.92;
-      max-width: 440px;
-      margin: 0 auto 24px;
+      color: #4b3f60;
+      max-width: 410px;
+      margin: 0 auto 28px;
       line-height: 1.65;
     }
 
     .hero-btn {
       display: inline-block;
-      padding: 12px 26px;
+      padding: 13px 28px;
       border-radius: 50px;
-      background: rgba(255, 255, 255, 0.92);
-      color: #4a2370;
+      background: #fff;
+      color: #5b3ca6;
       font-weight: 700;
       font-size: 0.92rem;
       text-decoration: none;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 26px rgba(105, 80, 160, 0.16);
     }
 
     /* Section Headings */
     .sec-head {
       text-align: center;
-      margin: 56px 0 24px;
+      margin: 56px 0 28px;
     }
 
     .sec-head h2 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.9rem, 6vw, 2.5rem);
+      font-size: clamp(1.9rem, 6vw, 2.4rem);
       margin-bottom: 6px;
+      color: #2c2438;
     }
 
     .sec-head p {
       font-size: 0.9rem;
-      opacity: 0.85;
+      color: #56496b;
     }
 
-    /* Fun Masonry-Style Photo Gallery (16 Photos) */
-    .gallery-grid {
-      column-count: 2;
-      column-gap: 12px;
+    /* STORY JOURNEY (Waves of Single Polaroids + Dual Collages + Quotes) */
+    .story-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
     }
 
-    .photo-card {
-      break-inside: avoid;
-      margin-bottom: 12px;
-      border-radius: 18px;
-      overflow: hidden;
-      position: relative;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    .story-wave-single {
+      display: flex;
+      justify-content: center;
+    }
+
+    .story-wave-single.left {
+      justify-content: flex-start;
+    }
+
+    .story-wave-single.right {
+      justify-content: flex-end;
+    }
+
+    .story-wave-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 8px 8px 14px;
+      border-radius: 16px;
+      box-shadow: 0 16px 34px rgba(85, 65, 130, 0.16);
       cursor: pointer;
-      transition: transform 0.25s ease;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
 
-    .photo-card:active {
-      transform: scale(0.97);
+    .story-wave-single .polaroid {
+      width: 82%;
     }
 
-    .photo-card img {
+    .tilt-left { transform: rotate(-2.2deg); }
+    .tilt-right { transform: rotate(2.2deg); }
+    .tilt-soft-l { transform: rotate(-1.5deg); }
+    .tilt-soft-r { transform: rotate(1.5deg); }
+
+    .polaroid:active {
+      transform: scale(0.97) rotate(0deg);
+    }
+
+    .polaroid img {
       width: 100%;
-      display: block;
+      aspect-ratio: 4 / 5;
       object-fit: cover;
-      /* Soft enhancement so mixed-quality photos look cohesive */
-      filter: contrast(1.06) saturate(1.1) brightness(1.03);
+      border-radius: 10px;
+      display: block;
+      background: #efeaf8;
     }
 
-    .photo-tag {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      right: 8px;
-      padding: 6px 10px;
-      border-radius: 12px;
-      background: rgba(15, 12, 28, 0.48);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      font-size: 0.72rem;
-      font-weight: 500;
+    .p-caption {
+      margin-top: 9px;
       text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: #3a2d54;
+      line-height: 1.1;
     }
 
-    /* Interactive 2027 Vibe Cards Carousel */
+    /* Story Interlude Notes */
+    .story-quote {
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 22px;
+      padding: 20px 22px;
+      text-align: center;
+      margin: 6px 0;
+      box-shadow: 0 12px 28px rgba(105, 80, 160, 0.1);
+    }
+
+    .story-quote p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      color: #3d2c5e;
+      line-height: 1.5;
+    }
+
+    /* Wish Jar */
     .vibe-box {
-      background: var(--glass-bg);
+      background: rgba(255, 255, 255, 0.58);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      padding: 28px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 18px 40px rgba(105, 80, 160, 0.15);
     }
 
     .vibe-emoji {
-      font-size: 2.2rem;
-      margin-bottom: 10px;
+      font-size: 2.3rem;
+      margin-bottom: 12px;
     }
 
     .vibe-text {
       font-size: 1.05rem;
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 76px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
-      font-weight: 400;
+      margin-bottom: 20px;
+      color: #342847;
+      transition: opacity 0.25s ease;
     }
 
     .vibe-btn {
       border: none;
-      padding: 11px 24px;
+      padding: 12px 26px;
       border-radius: 50px;
       background: linear-gradient(135deg, var(--mint), var(--sky), var(--lav));
-      color: #1a1830;
+      color: #241d35;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
+      box-shadow: 0 10px 22px rgba(138, 189, 229, 0.38);
     }
 
-    /* Interactive Tap-to-Open Envelope Letter (No Broken 3D Flip!) */
-    .letter-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 12px;
+    .vibe-btn:active {
+      transform: scale(0.96);
     }
 
-    .envelope-shell {
+    /* Letter Trigger Card */
+    .envelope-trigger {
       width: 100%;
-      max-width: 460px;
-      background: linear-gradient(145deg, rgba(255, 246, 220, 0.16), rgba(255, 149, 165, 0.18));
+      max-width: 440px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.58);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 28px;
-      padding: 28px 22px;
+      padding: 32px 22px;
       text-align: center;
       cursor: pointer;
-      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.32);
-      transition: all 0.4s ease;
+      box-shadow: 0 18px 40px rgba(105, 80, 160, 0.15);
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-trigger:active {
+      transform: scale(0.97);
     }
 
     .seal {
-      width: 68px;
-      height: 68px;
+      width: 72px;
+      height: 72px;
       margin: 0 auto 14px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--crimson), var(--rose));
+      background: linear-gradient(135deg, var(--lav), var(--pink));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.7rem;
-      box-shadow: 0 10px 24px rgba(225, 26, 69, 0.45);
-      animation: heartbeat 2s infinite;
+      font-size: 1.8rem;
+      box-shadow: 0 12px 24px rgba(255, 122, 227, 0.4);
+      animation: heartbeat 2.2s infinite;
     }
 
     @keyframes heartbeat {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.09); }
+      50% { transform: scale(1.08); }
     }
 
-    .letter-paper {
+    /* Centered Letter Modal Popup */
+    .letter-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1600;
+      background: rgba(34, 26, 48, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: none;
-      text-align: left;
-      background: #fff9f2;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .letter-modal.active {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .letter-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #fffdfb;
       color: #2c2230;
-      border-radius: 20px;
-      padding: 26px 22px;
-      margin-top: 18px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
-      animation: slideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 26px;
+      padding: 36px 26px 28px;
+      box-shadow: 0 28px 65px rgba(20, 14, 34, 0.35);
+      animation: popUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .envelope-shell.open .letter-paper {
-      display: block;
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      margin: -18px -8px 8px 8px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #f2ebff;
+      color: #5b3ca6;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(91, 60, 166, 0.16);
     }
 
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-14px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .letter-paper h3 {
+    .letter-modal-card h3 {
       font-family: 'Caveat', cursive;
-      font-size: 1.85rem;
-      color: #b5214d;
-      margin-bottom: 10px;
+      font-size: 2rem;
+      color: #6b3ec7;
+      margin-bottom: 12px;
     }
 
-    .letter-paper p {
-      font-size: 0.96rem;
-      line-height: 1.72;
-      margin-bottom: 12px;
+    .letter-modal-card p {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      margin-bottom: 14px;
+      color: #3c324a;
     }
 
     .letter-sign {
       font-family: 'Caveat', cursive;
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       text-align: right;
-      color: #6b2d8a;
-      margin-top: 8px;
+      color: #d649b2;
+      margin-top: 12px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.92) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     /* Fullscreen Photo Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 1500;
-      background: rgba(12, 10, 20, 0.9);
+      z-index: 1700;
+      background: rgba(20, 16, 28, 0.9);
       backdrop-filter: blur(10px);
       display: none;
       justify-content: center;
@@ -474,54 +579,42 @@
     .lightbox img {
       max-width: 100%;
       max-height: 85vh;
-      border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
-    /* Footer */
     footer {
       text-align: center;
       margin-top: 64px;
       font-size: 0.82rem;
-      opacity: 0.78;
-    }
-
-    /* Tablet / Desktop polish */
-    @media (min-width: 640px) {
-      .gallery-grid {
-        column-count: 3;
-        column-gap: 14px;
-      }
-      main {
-        max-width: 780px;
-      }
+      color: #5b4c73;
     }
   </style>
 </head>
 <body>
 
-  <!-- Background Song (Strict 10% Volume) -->
+  <!-- Background Song (Ultra-soft 3% Volume) -->
   <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
 
-  <!-- Ambient Hearts & Sparkles -->
+  <!-- Ambient Sparkles -->
   <div class="ambient-layer" id="ambient"></div>
 
   <!-- Single Entry Screen -->
   <div id="entryGate">
     <div class="gate-card">
       <div class="gate-badge">New Year 2027 ✨</div>
-      <div class="gate-title">For Aastha</div>
-      <p class="gate-sub">Ek chhota sa surprise banaya hai—just tap below to open with soft music.</p>
+      <div class="gate-title">Happy New Year to the bestest person I know</div>
+      <p class="gate-sub">Click here for a little surprise.</p>
       <button class="open-btn" onclick="openWebsite()">Open Surprise 💖</button>
     </div>
   </div>
 
-  <!-- Clean Floating Header -->
-  <nav class="top-nav">
+  <!-- Clean Header (Hides when scrolling down) -->
+  <nav class="top-nav" id="topNav">
     <div class="brand">For Aastha ✨</div>
     <div class="nav-links">
       <a href="#moments">Moments</a>
-      <a href="#vibes">2027</a>
+      <a href="#wishjar">Wish Jar</a>
       <a href="#letter">Letter</a>
     </div>
   </nav>
@@ -530,42 +623,190 @@
     <!-- Hero -->
     <section class="hero reveal show">
       <div class="pill-tag">✨ Welcome 2027 ✨</div>
-      <h1>A New Year,<br>A Little Magic</h1>
-      <p>Kuch log aur unki smiles bina kuch kahe hi poora saal bright bana deti hain. Here’s to more good days, laughter, and effortless vibes in 2027.</p>
-      <a href="#moments" class="hero-btn">See The Moments ↓</a>
+      <h1>A New Year,<br><span>A Little Magic</span></h1>
+      <p>Kuch log aur unki smiles bina kuch kahe hi poora saal bright bana deti hain. Here’s to more good days, calm vibes, and effortless moments in 2027.</p>
+      <a href="#moments" class="hero-btn">Start the Journey ↓</a>
     </section>
 
-    <!-- 16-Photo Masonry Gallery -->
-    <section id="moments" class="reveal">
-      <div class="sec-head">
+    <!-- Story-Flow Photo Journey (All 23 Exact Photos) -->
+    <section id="moments">
+      <div class="sec-head reveal">
         <h2>Little Moments</h2>
-        <p>Tap any photo to view it full screen ✨</p>
+        <p>Scroll slowly • tap any photo to view full screen</p>
       </div>
 
-      <div class="gallery-grid" id="galleryGrid">
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20240626_121031_596.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Good Energy ✨</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20240916_083513_082.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Sunlit Vibe ☀️</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20241130_232929_204.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Soft Days 🌸</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20241130_232942_583.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Pretty Frame 💫</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20250215-WA0015.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Main Character 🌷</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20250215-WA0016.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Golden Glow ✨</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20260422_201712_939.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Pure Smile 💖</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20260422_201755_899.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Unfiltered Joy 🦋</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20260422_201848_365.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Favorite Vibe 🌺</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20260422_202048_339.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Always Iconic ✨</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20260422_202050_134.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Calm & Bright 🌙</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20260422_202052_618.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Color Pop 💗</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20260422_202055_284.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Effortless 🌸</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20260905-WA0004.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Lovely Frame ✨</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20261014-WA0003.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Warmth & Grace 💛</div></div>
-        <div class="photo-card" onclick="openLightbox(this)"><img src="images/IMG_20261108-WA0009.jpg" alt="Memory" loading="lazy"><div class="photo-tag">Festive Spark 🪔</div></div>
+      <div class="story-flow">
+
+        <!-- Wave 1: Single -->
+        <div class="story-wave-single left reveal">
+          <div class="polaroid tilt-left" onclick="openLightbox(this)">
+            <img src="images/IMG_20240626_121031_596.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Good Energy ✨</div>
+          </div>
+        </div>
+
+        <!-- Wave 2: Pair -->
+        <div class="story-wave-pair reveal">
+          <div class="polaroid tilt-soft-l" onclick="openLightbox(this)">
+            <img src="images/IMG_20240916_083513_082.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Sunlit Vibe ☀️</div>
+          </div>
+          <div class="polaroid tilt-soft-r" onclick="openLightbox(this)">
+            <img src="images/IMG_20241130_232929_204.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Soft Days 🌸</div>
+          </div>
+        </div>
+
+        <!-- Quote 1 -->
+        <div class="story-quote reveal">
+          <p>“Some people carry a quiet kind of warmth that makes everything around them feel lighter.”</p>
+        </div>
+
+        <!-- Wave 3: Single -->
+        <div class="story-wave-single right reveal">
+          <div class="polaroid tilt-right" onclick="openLightbox(this)">
+            <img src="images/IMG_20241130_232942_583.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Pretty Frame 💫</div>
+          </div>
+        </div>
+
+        <!-- Wave 4: Pair -->
+        <div class="story-wave-pair reveal">
+          <div class="polaroid tilt-soft-r" onclick="openLightbox(this)">
+            <img src="images/IMG_20250215-WA0015.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Main Character 🌷</div>
+          </div>
+          <div class="polaroid tilt-soft-l" onclick="openLightbox(this)">
+            <img src="images/IMG_20250215-WA0016.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Golden Glow ✨</div>
+          </div>
+        </div>
+
+        <!-- Wave 5: Single -->
+        <div class="story-wave-single left reveal">
+          <div class="polaroid tilt-left" onclick="openLightbox(this)">
+            <img src="images/IMG_20260422_201712_939.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Pure Smile 💖</div>
+          </div>
+        </div>
+
+        <!-- Wave 6: Pair -->
+        <div class="story-wave-pair reveal">
+          <div class="polaroid tilt-soft-l" onclick="openLightbox(this)">
+            <img src="images/IMG_20260422_201755_899.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Unfiltered Joy 🦋</div>
+          </div>
+          <div class="polaroid tilt-soft-r" onclick="openLightbox(this)">
+            <img src="images/IMG_20260422_201821_273_edit_41150387056593.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Soft Focus 🌷</div>
+          </div>
+        </div>
+
+        <!-- Quote 2 -->
+        <div class="story-quote reveal">
+          <p>“Here’s to the candid moments, the effortless grace, and all the little smiles in between.”</p>
+        </div>
+
+        <!-- Wave 7: Pair -->
+        <div class="story-wave-pair reveal">
+          <div class="polaroid tilt-soft-r" onclick="openLightbox(this)">
+            <img src="images/IMG_20260422_201823_433_edit_41210102266153.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Daydream ☁️</div>
+          </div>
+          <div class="polaroid tilt-soft-l" onclick="openLightbox(this)">
+            <img src="images/IMG_20260422_201848_365.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Favorite Vibe 🌺</div>
+          </div>
+        </div>
+
+        <!-- Wave 8: Single -->
+        <div class="story-wave-single right reveal">
+          <div class="polaroid tilt-right" onclick="openLightbox(this)">
+            <img src="images/IMG_20260422_202048_339.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Always Iconic ✨</div>
+          </div>
+        </div>
+
+        <!-- Wave 9: Pair -->
+        <div class="story-wave-pair reveal">
+          <div class="polaroid tilt-soft-l" onclick="openLightbox(this)">
+            <img src="images/IMG_20260422_202050_134.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Calm & Bright 🌙</div>
+          </div>
+          <div class="polaroid tilt-soft-r" onclick="openLightbox(this)">
+            <img src="images/IMG_20260422_202052_618.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Color Pop 💗</div>
+          </div>
+        </div>
+
+        <!-- Wave 10: Single -->
+        <div class="story-wave-single left reveal">
+          <div class="polaroid tilt-left" onclick="openLightbox(this)">
+            <img src="images/IMG_20260422_202055_284.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Effortless 🌸</div>
+          </div>
+        </div>
+
+        <!-- Wave 11: Pair -->
+        <div class="story-wave-pair reveal">
+          <div class="polaroid tilt-soft-r" onclick="openLightbox(this)">
+            <img src="images/IMG_20260905-WA0004.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Lovely Frame ✨</div>
+          </div>
+          <div class="polaroid tilt-soft-l" onclick="openLightbox(this)">
+            <img src="images/IMG_20261014-WA0003.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Warmth & Grace 💛</div>
+          </div>
+        </div>
+
+        <!-- Quote 3 -->
+        <div class="story-quote reveal">
+          <p>“Every version of you deserves calm mornings, loud laughs, and a year that treats you gently.”</p>
+        </div>
+
+        <!-- Wave 12: Pair -->
+        <div class="story-wave-pair reveal">
+          <div class="polaroid tilt-soft-l" onclick="openLightbox(this)">
+            <img src="images/IMG_20261108-WA0009.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Festive Spark 🪔</div>
+          </div>
+          <div class="polaroid tilt-soft-r" onclick="openLightbox(this)">
+            <img src="images/IMG_20261108-WA0010.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Radiant ✨</div>
+          </div>
+        </div>
+
+        <!-- Wave 13: Pair -->
+        <div class="story-wave-pair reveal">
+          <div class="polaroid tilt-soft-r" onclick="openLightbox(this)">
+            <img src="images/IMG_20261108-WA0011.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Timeless 🌷</div>
+          </div>
+          <div class="polaroid tilt-soft-l" onclick="openLightbox(this)">
+            <img src="images/IMG_20261108-WA0012.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Pure Grace 💖</div>
+          </div>
+        </div>
+
+        <!-- Wave 14: Pair (Screenshots) -->
+        <div class="story-wave-pair reveal">
+          <div class="polaroid tilt-soft-l" onclick="openLightbox(this)">
+            <img src="images/Screenshot_20240929_110059_com_hihonor_photos_SlotAlbumActivity.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Simple Joy 🤍</div>
+          </div>
+          <div class="polaroid tilt-soft-r" onclick="openLightbox(this)">
+            <img src="images/Screenshot_20260614_120739_com_google_android_apps_nbu_files_FilePreviewActivity.jpg" alt="Memory" loading="lazy">
+            <div class="p-caption">Sunny Calm 🌼</div>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- Fun Interactive 2027 Wish Spinner -->
-    <section id="vibes" class="reveal">
+    <!-- Wish Jar -->
+    <section id="wishjar" class="reveal">
       <div class="sec-head">
-        <h2>2027 Wish Jar</h2>
+        <h2>Wish Jar</h2>
         <p>Tap the button for a fresh wish ✨</p>
       </div>
       <div class="vibe-box">
@@ -575,32 +816,16 @@
       </div>
     </section>
 
-    <!-- Interactive Envelope Letter -->
+    <!-- Small Note Trigger -->
     <section id="letter" class="reveal">
       <div class="sec-head">
         <h2>A Small Note</h2>
-        <p>Tap the heart seal to open your letter 💌</p>
+        <p>Tap the seal to open your letter 💌</p>
       </div>
 
-      <div class="letter-wrap">
-        <div class="envelope-shell" id="envelopeShell" onclick="toggleLetter()">
-          <div class="seal">💌</div>
-          <div style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600;">Tap to open / close</div>
-
-          <div class="letter-paper">
-            <h3>Dear Aastha,</h3>
-            <p>
-              Naya saal aate hi sab log resolutions aur plans ki baat karte hain, par mere liye 2026 ki sabse achhi baat kuch simple si smiles aur moments the jo tumhari wajah se special lage.
-            </p>
-            <p>
-              I just wanted to put together something small and bright to wish you the absolute best for 2027. Keep glowing, stay exactly as kind and genuine as you are, and never stop smiling—it really suits you.
-            </p>
-            <p>
-              Happy New Year 2027. Wishing you a year full of warmth, luck, and really good memories.
-            </p>
-            <div class="letter-sign">— Always cheering for you ✨</div>
-          </div>
-        </div>
+      <div class="envelope-trigger" onclick="openLetterModal()">
+        <div class="seal">💌</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; color: #3a2d54;">Tap to read</div>
       </div>
     </section>
 
@@ -609,33 +834,64 @@
     </footer>
   </main>
 
+  <!-- Centered Letter Modal Popup -->
+  <div class="letter-modal" id="letterModal" onclick="outsideCloseLetter(event)">
+    <div class="letter-modal-card">
+      <button class="modal-close" onclick="closeLetterModal()" aria-label="Close letter">×</button>
+      <h3>Dear Aastha,</h3>
+      <p>
+        Naya saal aate hi sab log resolutions aur plans ki baat karte hain, par mere liye 2026 ki sabse achhi baat kuch simple si smiles aur moments the jo tumhari wajah se special lage.
+      </p>
+      <p>
+        I just wanted to put together something small and bright to wish you the absolute best for 2027. Keep glowing, stay exactly as kind and genuine as you are, and never stop smiling—it really suits you.
+      </p>
+      <p>
+        Happy New Year 2027. Wishing you a year full of warmth, luck, and really good memories.
+      </p>
+      <div class="letter-sign">— Always cheering for you ✨</div>
+    </div>
+  </div>
+
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <img id="lightboxImg" src="" alt="Full view">
   </div>
 
   <script>
-    // Floating ambient hearts & sparkles
+    // Floating ambient sparkles
     const ambient = document.getElementById('ambient');
-    const icons = ['💖', '✨', '🌸', '💕', '🦋'];
-    for (let i = 0; i < 18; i++) {
+    const icons = ['✨', '🌸', '💫', '🦋', '🤍'];
+    for (let i = 0; i < 16; i++) {
       const el = document.createElement('div');
       el.className = 'floater';
       el.innerText = icons[Math.floor(Math.random() * icons.length)];
       el.style.left = Math.random() * 100 + 'vw';
-      el.style.fontSize = (13 + Math.random() * 15) + 'px';
-      el.style.animationDuration = (9 + Math.random() * 10) + 's';
+      el.style.fontSize = (13 + Math.random() * 14) + 'px';
+      el.style.animationDuration = (10 + Math.random() * 11) + 's';
       el.style.animationDelay = (Math.random() * 6) + 's';
       ambient.appendChild(el);
     }
 
-    // Single Entry Button -> Opens site & starts song at strictly 10% volume
+    // Entry button -> Opens site & starts song at ultra-soft 3% volume
     const audio = document.getElementById('bgMusic');
     function openWebsite() {
       document.getElementById('entryGate').classList.add('hidden');
-      audio.volume = 0.1;
+      audio.volume = 0.03; // Super gentle background music even at full phone volume
       audio.play().catch(() => {});
     }
+
+    // Hide header on scroll down, show again only when at top
+    const topNav = document.getElementById('topNav');
+    let lastScrollY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const currentY = window.scrollY;
+      if (currentY > 90 && currentY > lastScrollY) {
+        topNav.classList.add('nav-hidden');
+      } else if (currentY < 60) {
+        topNav.classList.remove('nav-hidden');
+      }
+      lastScrollY = currentY;
+    }, { passive: true });
 
     // Scroll reveal animation
     const observer = new IntersectionObserver((entries) => {
@@ -647,7 +903,7 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // 2027 Wish Jar Carousel
+    // Wish Jar Carousel
     const wishes = [
       { emoji: '🌸', text: 'May 2027 bring you unexpected laughs, peaceful mornings, and every single thing you quietly wish for.' },
       { emoji: '✨', text: 'Here’s to less overthinking, better playlists, and moments that feel like a warm hug.' },
@@ -656,14 +912,27 @@
     ];
     let wishIdx = 0;
     function nextWish() {
-      wishIdx = (wishIdx + 1) % wishes.length;
-      document.getElementById('vibeEmoji').innerText = wishes[wishIdx].emoji;
-      document.getElementById('vibeText').innerText = wishes[wishIdx].text;
+      const textEl = document.getElementById('vibeText');
+      textEl.style.opacity = '0';
+      setTimeout(() => {
+        wishIdx = (wishIdx + 1) % wishes.length;
+        document.getElementById('vibeEmoji').innerText = wishes[wishIdx].emoji;
+        textEl.innerText = wishes[wishIdx].text;
+        textEl.style.opacity = '1';
+      }, 180);
     }
 
-    // Letter open/close toggle
-    function toggleLetter() {
-      document.getElementById('envelopeShell').classList.toggle('open');
+    // Centered Letter Modal
+    function openLetterModal() {
+      document.getElementById('letterModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLetterModal() {
+      document.getElementById('letterModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    function outsideCloseLetter(e) {
+      if (e.target.id === 'letterModal') closeLetterModal();
     }
 
     // Photo Lightbox
