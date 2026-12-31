@@ -258,6 +258,221 @@
       box-shadow: 0 8px 16px rgba(225, 26, 69, 0.2);
     }
 
+    .open-btn:disabled {
+      cursor: default;
+    }
+
+    .gate-card.gate-clearing {
+      animation: gateCardBreak 0.9s cubic-bezier(0.55, 0, 0.9, 0.35) forwards;
+      pointer-events: none;
+    }
+
+    .gate-clearing .gate-badge,
+    .gate-clearing .gate-title,
+    .gate-clearing .gate-sub,
+    .gate-clearing .open-btn {
+      animation: gatePieceBreak 0.72s ease-in forwards;
+    }
+
+    .gate-clearing .gate-title { animation-delay: 0.06s; }
+    .gate-clearing .gate-sub { animation-delay: 0.12s; }
+    .gate-clearing .open-btn { animation-delay: 0.18s; }
+
+    .gate-clearing .gate-badge {
+      --piece-x: -46px;
+      --piece-y: -70px;
+      --piece-turn: -28deg;
+    }
+
+    .gate-clearing .gate-title {
+      --piece-x: 34px;
+      --piece-y: -24px;
+      --piece-turn: 8deg;
+    }
+
+    .gate-clearing .gate-sub {
+      --piece-x: -30px;
+      --piece-y: 38px;
+      --piece-turn: -10deg;
+    }
+
+    .gate-clearing .open-btn {
+      --piece-x: 48px;
+      --piece-y: 64px;
+      --piece-turn: 22deg;
+    }
+
+    .gate-shard,
+    .gate-balloon {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #entryGate > .gate-shard,
+    #entryGate > .gate-balloon {
+      position: absolute;
+    }
+
+    .gate-shard {
+      width: var(--shard-size);
+      height: calc(var(--shard-size) * 1.2);
+      background: var(--shard-color);
+      border: 1px solid rgba(239, 236, 215, 0.85);
+      clip-path: polygon(50% 0, 100% 32%, 75% 100%, 12% 82%, 0 24%);
+      animation: gateGlassScatter 0.9s cubic-bezier(0.2, 0.65, 0.25, 1) forwards;
+    }
+
+    .gate-balloon {
+      width: 28px;
+      height: 35px;
+      border-radius: 50% 50% 46% 46%;
+      background: var(--balloon-color);
+      box-shadow: inset -4px -4px 0 rgba(42, 36, 27, 0.08);
+      animation: gateBalloonFloat 1.25s ease-out forwards;
+    }
+
+    .gate-balloon::before {
+      position: absolute;
+      left: 12px;
+      bottom: -5px;
+      width: 0;
+      height: 0;
+      border-right: 3px solid transparent;
+      border-left: 3px solid transparent;
+      border-top: 5px solid var(--balloon-color);
+      content: "";
+    }
+
+    .gate-balloon::after {
+      position: absolute;
+      left: 14px;
+      top: 39px;
+      width: 1px;
+      height: 34px;
+      background: var(--gate-red);
+      content: "";
+      transform: rotate(8deg);
+      transform-origin: top;
+    }
+
+    .countdown-view {
+      display: none;
+    }
+
+    #entryGate.countdown-active {
+      background: var(--gate-card);
+    }
+
+    #entryGate.countdown-active .countdown-view {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--gate-card);
+      color: var(--gate-red);
+    }
+
+    .cinema-bar {
+      position: absolute !important;
+      z-index: 1;
+      left: 0;
+      width: 100%;
+      height: min(8vh, 72px);
+      background: var(--gate-red);
+      transition: height 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cinema-bar-top { top: 0; }
+    .cinema-bar-bottom { bottom: 0; }
+
+    .countdown-content {
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(100%, 440px);
+      padding: 24px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .countdown-kicker {
+      margin-bottom: 28px;
+      color: var(--gate-ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .countdown-ring {
+      position: relative;
+      display: grid;
+      width: 168px;
+      height: 168px;
+      place-items: center;
+      border: 6px solid rgba(225, 26, 69, 0.16);
+      border-top-color: var(--gate-red);
+      border-right-color: var(--gate-yellow);
+      border-radius: 50%;
+      animation: countdownRingTurn 2.8s linear infinite;
+    }
+
+    .countdown-number {
+      position: absolute;
+      color: var(--gate-red);
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      line-height: 1;
+    }
+
+    .countdown-caption {
+      margin-top: 18px;
+      color: var(--gate-ink);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .countdown-loading {
+      min-height: 24px;
+      margin-top: 28px;
+      color: var(--gate-red);
+      font-size: 0.9rem;
+    }
+
+    #entryGate.retracting .cinema-bar {
+      height: 0;
+    }
+
+    #entryGate.retracting .countdown-content {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    @keyframes gateCardBreak {
+      to { opacity: 0; transform: scale(0.88) rotate(-5deg); filter: blur(3px); }
+    }
+
+    @keyframes gatePieceBreak {
+      to { opacity: 0; transform: translate(var(--piece-x, 0), var(--piece-y, -30px)) rotate(var(--piece-turn, 12deg)) scale(0.65); filter: blur(2px); }
+    }
+
+    @keyframes gateGlassScatter {
+      to { opacity: 0; transform: translate(var(--shard-x), var(--shard-y)) rotate(var(--shard-turn)) scale(0.2); }
+    }
+
+    @keyframes gateBalloonFloat {
+      to { opacity: 0; transform: translate(var(--balloon-x), var(--balloon-y)) rotate(var(--balloon-turn)) scale(0.85); }
+    }
+
+    @keyframes countdownRingTurn {
+      to { transform: rotate(360deg); }
+    }
+
     @keyframes gateArrive {
       from { opacity: 0; transform: translateY(18px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1024,6 +1239,18 @@
       <p class="gate-sub">Now Take a deep breath and tap below</p>
       <button class="open-btn" onclick="openWebsite(event)">Noob Click here 💖</button>
     </div>
+    <div class="countdown-view" aria-hidden="true">
+      <div class="cinema-bar cinema-bar-top"></div>
+      <div class="cinema-bar cinema-bar-bottom"></div>
+      <div class="countdown-content">
+        <p class="countdown-kicker">Your little 2027 surprise</p>
+        <div class="countdown-ring" aria-hidden="true">
+          <span class="countdown-number">10</span>
+        </div>
+        <p class="countdown-caption">A tiny moment before the magic ✨</p>
+        <p class="countdown-loading">Preloading 23 photos... even the memories need a moment 📸</p>
+      </div>
+    </div>
   </div>
 
   <!-- Clean Header (Hides when scrolling down) -->
@@ -1391,8 +1618,81 @@ Now word limit hit hone wala 😭 let me write the conclusion line... Baki main 
       ambient.appendChild(el);
     }
 
-    // Entry button -> Opens site & starts song at ultra-soft 3% volume
+    // Entry button -> Opens site & starts song at ultra-soft volume
     const audio = document.getElementById('bgMusic');
+    const gatePhotoSources = Array.from(document.querySelectorAll('main img[src]'), image => image.src);
+    gatePhotoSources.push(new URL('images/IMG_20240626_121031_596.jpg', document.baseURI).href);
+    const loadingLines = [
+      'Preloading 23 photos... even the memories need a moment 📸',
+      'Dusting off 23 little throwbacks... ✨',
+      'Asking 23 photos to line up nicely... 💛',
+      'Almost there, the 23 memories are getting camera-ready 💕'
+    ];
+
+    function preloadGatePhotos() {
+      return new Promise(resolve => {
+        let pending = gatePhotoSources.length;
+        let completed = false;
+        const timeout = window.setTimeout(finish, 10000);
+
+        function finish() {
+          if (completed) return;
+          completed = true;
+          window.clearTimeout(timeout);
+          resolve();
+        }
+
+        if (pending === 0) {
+          finish();
+          return;
+        }
+
+        gatePhotoSources.forEach(source => {
+          const image = new Image();
+          const onSettled = () => {
+            pending -= 1;
+            if (pending === 0) finish();
+          };
+          image.onload = onSettled;
+          image.onerror = onSettled;
+          image.src = source;
+        });
+      });
+    }
+
+    function scatterGate(card, gate) {
+      const cardRect = card.getBoundingClientRect();
+      const gateRect = gate.getBoundingClientRect();
+      const colors = ['#E11A45', '#E3AFC9', '#EDC92C', '#EFECD7'];
+
+      for (let i = 0; i < 18; i++) {
+        const shard = document.createElement('span');
+        shard.className = 'gate-shard';
+        shard.style.left = `${cardRect.left - gateRect.left + Math.random() * cardRect.width}px`;
+        shard.style.top = `${cardRect.top - gateRect.top + Math.random() * cardRect.height}px`;
+        shard.style.setProperty('--shard-size', `${8 + Math.random() * 15}px`);
+        shard.style.setProperty('--shard-color', colors[i % colors.length]);
+        shard.style.setProperty('--shard-x', `${(Math.random() - 0.5) * 260}px`);
+        shard.style.setProperty('--shard-y', `${(Math.random() - 0.65) * 260}px`);
+        shard.style.setProperty('--shard-turn', `${(Math.random() - 0.5) * 240}deg`);
+        gate.appendChild(shard);
+        window.setTimeout(() => shard.remove(), 1000);
+      }
+
+      for (let i = 0; i < 7; i++) {
+        const balloon = document.createElement('span');
+        balloon.className = 'gate-balloon';
+        balloon.style.left = `${cardRect.left - gateRect.left + Math.random() * cardRect.width}px`;
+        balloon.style.top = `${cardRect.top - gateRect.top + cardRect.height * (0.3 + Math.random() * 0.6)}px`;
+        balloon.style.setProperty('--balloon-color', colors[i % 3]);
+        balloon.style.setProperty('--balloon-x', `${(Math.random() - 0.5) * 230}px`);
+        balloon.style.setProperty('--balloon-y', `${-180 - Math.random() * 150}px`);
+        balloon.style.setProperty('--balloon-turn', `${(Math.random() - 0.5) * 50}deg`);
+        gate.appendChild(balloon);
+        window.setTimeout(() => balloon.remove(), 1400);
+      }
+    }
+
     function createGateBurst(x, y, particleCount, spread) {
       const burst = document.createElement('span');
       const colors = ['#E11A45', '#EDC92C', '#E3AFC9'];
@@ -1426,13 +1726,13 @@ Now word limit hit hone wala 😭 let me write the conclusion line... Baki main 
 
     function openWebsite(event) {
       const gate = document.getElementById('entryGate');
-      const gateRect = gate.getBoundingClientRect();
-      const buttonRect = event.currentTarget.getBoundingClientRect();
-      const cardRect = gate.querySelector('.gate-card').getBoundingClientRect();
-      const burstX = cardRect.left - gateRect.left - 8;
-      const burstY = event.detail ? event.clientY - gateRect.top : buttonRect.top + buttonRect.height / 2 - gateRect.top;
-      createGateBurst(burstX, burstY, 14, 42);
-      document.getElementById('entryGate').classList.add('hidden');
+      const button = event.currentTarget;
+      if (button.disabled) return;
+      button.disabled = true;
+
+      const card = gate.querySelector('.gate-card');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      preloadGatePhotos();
       const root = document.documentElement;
       const previousScrollBehavior = root.style.scrollBehavior;
       root.style.scrollBehavior = 'auto';
@@ -1448,6 +1748,44 @@ Now word limit hit hone wala 😭 let me write the conclusion line... Baki main 
       });
       audio.volume = 0.07; // Super gentle background music even at full phone volume
       audio.play().catch(() => {});
+
+      if (reducedMotion) {
+        gate.classList.add('hidden');
+        return;
+      }
+
+      const gateRect = gate.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      createGateBurst(cardRect.left - gateRect.left - 8, cardRect.top - gateRect.top + cardRect.height / 2, 14, 42);
+      scatterGate(card, gate);
+      card.classList.add('gate-clearing');
+
+      window.setTimeout(() => {
+        gate.classList.add('countdown-active');
+        const countdown = gate.querySelector('.countdown-number');
+        const loading = gate.querySelector('.countdown-loading');
+        const countdownView = gate.querySelector('.countdown-view');
+        countdownView.setAttribute('aria-hidden', 'false');
+
+        let remaining = 10;
+        let loadingLine = 0;
+        countdown.textContent = String(remaining);
+        const loadingTimer = window.setInterval(() => {
+          loadingLine = (loadingLine + 1) % loadingLines.length;
+          loading.textContent = loadingLines[loadingLine];
+        }, 2200);
+        const countdownTimer = window.setInterval(() => {
+          remaining -= 1;
+          if (remaining > 0) countdown.textContent = String(remaining);
+        }, 1000);
+
+        window.setTimeout(() => {
+          window.clearInterval(countdownTimer);
+          window.clearInterval(loadingTimer);
+          gate.classList.add('retracting');
+          window.setTimeout(() => gate.classList.add('hidden'), 800);
+        }, 10000);
+      }, 900);
     }
 
     // Hide header on scroll down, show again only when at top
